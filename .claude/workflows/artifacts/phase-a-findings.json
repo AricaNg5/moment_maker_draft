@@ -1,0 +1,1274 @@
+{
+  "count": 141,
+  "findings": [
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 512,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "packages uses count // size instead of the min across slot capacities as buildable full packages, but ignores that slot sets overlap (Premium counted twice); logic understates or misleads.",
+      "why_it_matters": "Tier categories overlap (Premium is in both Package Eligible and Premium buckets), so the same window is counted multiple times, then divided by fixed slot sizes \u2014 misrepresents true package capacity.",
+      "suggested_fix": "Compute package capacity from disjoint tier buckets or an assignment routine so a single window is not consumed by multiple slots."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 484,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Percentage rendered with 4 decimals as CSS width (e.g., '12.3456%') then a following segment may drop to 0 width if n<=0 but sum can round below 100 \u2014 bar can leave a visible gap.",
+      "why_it_matters": "Inventory Mix bar can display a trailing empty slice due to floating rounding, giving impression of missing tiers.",
+      "suggested_fix": "Track a running remainder and assign leftover width to the last visible segment, or use flex-grow on segments."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 705,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Row label escapes '$' with backslash for Streamlit button text, but st.button label does not render markdown by default \u2014 '\\$' will appear literally in the button.",
+      "why_it_matters": "Users will see stray backslashes in every top-priced row label ('\\$1.2M'), breaking price presentation.",
+      "suggested_fix": "Remove the .replace('$', r'\\$') calls; st.button label is plain text and does not need markdown escaping."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 431,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "tier_counts.sum() truthiness check treats a valid sum of 0 the same as empty, and tier_counts.max() on empty Series would raise if reached; hmvi std uses ddof default which returns NaN for single value.",
+      "why_it_matters": "Diagnostic may raise or produce NaN std when dataset is degenerate, breaking the tier-collapse banner.",
+      "suggested_fix": "Guard with len(tier_counts) > 0 and use hmvi.std(ddof=0) or explicit NaN handling; convert NaN std to 0.0."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 575,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "pd.to_numeric([r.get('final_price', 0)], errors='coerce')[0] or 0 is convoluted; a NaN yields falsy 0.0 correctly but the pattern is fragile and duplicated at line 701.",
+      "why_it_matters": "Duplicated fragile coercion increases risk of subtle mismatch between the header table and row buttons.",
+      "suggested_fix": "Use a single helper like _mnum(r.get('final_price')) already defined below; reuse it in both places."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 274,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "compact_money uses `float(v or 0)` which treats a legitimate 0.0 the same as None, but also fails silently for pandas NA/NaN (NaN is truthy \u2192 float(NaN)=NaN \u2192 passes checks and renders '$nan').",
+      "why_it_matters": "NaN prices render as '$nan' in KPIs and tables instead of a dash, degrading the UI on partial data.",
+      "suggested_fix": "Explicitly check pd.isna(v) and return '-' before float conversion."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 584,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Incremental value is always rendered with '+' prefix in green even when price is below base_price (inc can be negative).",
+      "why_it_matters": "Discounted windows will misleadingly show as positive green increments (e.g., '+$-1.2K').",
+      "suggested_fix": "Choose sign+color based on inc; use compact_money(inc) alone (it handles sign) and pick red/green tone accordingly."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 999,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "The probability-picking loop over ('p_high_value_event_calibrated','p_event_ensemble','ensemble_probability','p_high_value_event') is re-implemented 4x (872,999,1233,1406) despite _prob_from_sel existing.",
+      "why_it_matters": "Any schema change (new/renamed probability column, tie-break policy) must be edited in four places; drift between call sites is nearly inevitable.",
+      "suggested_fix": "Have _render_signals, _render_pricing_reco, and _render_score_summary_strip call _prob_from_sel(sel) instead of re-implementing the loop."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1584,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "_score_reasons (1041-1107), _render_why_priced (1181-1221) and _render_why_scored (1584-1703) each rebuild the same OT/late-P3/strength/zone/star/milestone/broadcast/visibility/replay/risk cascade.",
+      "why_it_matters": "Three near-identical rule ladders with slightly different phrasings and thresholds; any new signal or copy fix must be triple-edited and easily drifts (e.g. visibility<40 vs <30).",
+      "suggested_fix": "Extract one signal-generator returning (fact, direction, short, long) tuples; let the three renderers consume it with different formatting/limits."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1241,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When no model probability is present, code fabricates prob = clamp(0.06 + mms/100*0.55, 0.05, 0.85) and displays it as 'Predicted Event Probability' with only a subtle ' \u00b7 from score' suffix.",
+      "why_it_matters": "Sales reps see a hard %-number that looks like a calibrated model output but is a hard-coded linear map of the score \u2014 misleading and hard to audit.",
+      "suggested_fix": "Either show '\u2014' plus a clear 'not available' note, or move the derived value behind an explicit toggle/label like 'Estimated from score' with different visual treatment."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1131,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "commercial = min(100.0, commercial_raw * 200) silently assumes expected_sponsor_value is in [0, 0.5]; any value >0.5 clips to 100 with no signal.",
+      "why_it_matters": "If the upstream model's scale changes (e.g. produces 0-1 or dollars), the tile becomes a constant 100 without any error \u2014 undetectable model drift.",
+      "suggested_fix": "Read the intended scale from model metadata (or normalise upstream) and log/flag out-of-range values instead of clipping silently."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 948,
+      "category": "duplication",
+      "severity": "low",
+      "claim": "The conf_val \u2192 High/Medium/Low label mapping is inlined four times (947, 1008, 1246, 1414) with subtly different thresholds and fallbacks.",
+      "why_it_matters": "Threshold drift between screens means the same window can be labeled 'Medium' in one card and 'High' in another; also raw fallback logic is inconsistent.",
+      "suggested_fix": "Add a single _conf_label(conf_val, mms=None) helper and call it everywhere; keep thresholds in one place."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 950,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "In _render_conf_breakdown, when confidence_score is missing (conf==0), margin defaults to 0.35 and the card shows a concrete price range like '\u00b17,150-9,700' with no 'not available' indicator.",
+      "why_it_matters": "Users see a wide but definite range that looks authoritative even though the confidence input is unknown, undermining trust in the pricing surface.",
+      "suggested_fix": "When conf==0 (or label is '\u2014'), render the range as '\u2014' or add a 'confidence unknown' pill instead of quietly falling back to the widest band."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1369,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "_render_price_attribution renders an empty 32-px flex bar when 'components' has no positive entries (only zero/negative contributions), producing a blank strip inside the 'Why this price?' card.",
+      "why_it_matters": "Attribution card silently degrades to an empty bar with no explanation \u2014 confusing when a rep asks 'why is this priced this low?'.",
+      "suggested_fix": "If not bar_segments, render an empty-state line ('No positive contributors \u2014 pricing at tier floor') instead of an empty flex container."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2560,
+      "category": "ux_design",
+      "severity": "high",
+      "claim": "Deal Builder renders two toggles ('Rollover protection', 'Make-good protection') that are captured to variables but never used or persisted anywhere.",
+      "why_it_matters": "Dead controls mislead users into thinking they are changing package protections; sales users may report a deal state that the app never actually reflects.",
+      "suggested_fix": "Wire the toggle values into the proposal/overrides passed downstream, or remove the toggles and rely on the (used) toggles in _render_deal_from_package."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2564,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "`_render_makegood_and_rollover` is placed inside a narrow 1/3-width column (cc3) alongside two unrelated toggles, causing severe layout thrash and cramped cards.",
+      "why_it_matters": "The two labeled risk rows and badges are visually squashed and misaligned with the two toggles beside them, degrading readability of a key risk panel.",
+      "suggested_fix": "Move the make-good/rollover card out of the 3-col protections row into its own full-width or 2-col block below the toggles."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2420,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Contract term (games)' renders as a `st.number_input` with `disabled=True`, offering an editable-looking spinner that cannot be changed.",
+      "why_it_matters": "A disabled input with a collapsed label reads as a broken control; users repeatedly click it expecting to adjust term.",
+      "suggested_fix": "Render the term as a read-only text/badge (e.g., 'Term: 12 games') or enable it and feed the value back into pricing."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1830,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "The moment selector silently truncates to the top-30 highest-priced moments (`.head(30)`), with no hint to the user that lower-priced moments are excluded.",
+      "why_it_matters": "Users searching for a specific game/period will assume the list is exhaustive and can't understand why their moment is missing.",
+      "suggested_fix": "Show a caption like 'Top 30 by price \u00b7 N total' or add a search/filter, and expose the cap as a configurable value."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1886,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "'Delivered slots' KPI is computed as `int((fit >= 60).sum() // 4)` \u2014 an arbitrary fixed 25% haircut of eligible windows presented as a delivery number.",
+      "why_it_matters": "Sponsors see a fabricated 'delivered this cycle' figure that has no relationship to actual flighting or telemetry; it also drives Outstanding = 75% of eligible always.",
+      "suggested_fix": "Source delivered from real flight/log data, or clearly label the card as a projection and derive it from a documented pacing model."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2011,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Full sponsor packages buildable' silently collapses to 0 if any one of the three slot categories is empty, since it uses `min(v // s)` across all classes.",
+      "why_it_matters": "Headline number in the Sponsor Package card can display 0 even when hundreds of eligible windows exist, with no explanation of which slot class is the bottleneck.",
+      "suggested_fix": "Show the limiting class inline (e.g., 'limited by Reserve inventory') or fall back to non-zero partial-package counts when a slot is empty."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2270,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Deal summary KPI cards mix value-only and pill-only layouts (value is cleared and replaced by a badge with different vertical rhythm) inside the same 6-col strip.",
+      "why_it_matters": "The two risk cells sit visibly shorter/lighter than the numeric cells beside them, breaking the grid rhythm and making the row read as inconsistent.",
+      "suggested_fix": "Give pill cells the same vertical structure (e.g., keep a value slot with the label text or matching height) so all six cards align."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2225,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Selection loop allows total spend to exceed budget by up to 2% (`spent + row['_price'] > budget * 1.02`), and downstream `spend_pct` can render >100% while Rollover Risk still reports 'Low'.",
+      "why_it_matters": "Users setting a hard budget see a package priced above it without any warning; risk labels become misleading in the overspend region.",
+      "suggested_fix": "Enforce a strict budget cap or explicitly show an 'over budget by X%' badge and revise the rollover thresholds for the overspend case."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4149,
+      "category": "xss-csv-injection",
+      "severity": "high",
+      "claim": "CSV values for team/opponent/home_team/away_team/game_date/game_id are interpolated directly into markdown rendered with unsafe_allow_html=True, so an uploaded CSV can inject HTML/JS.",
+      "why_it_matters": "The sidebar accepts user CSV uploads; a malicious cell like `<script>...` in a team column executes in every viewer's session, exfiltrating cookies/state or defacing the demo.",
+      "suggested_fix": "html.escape() every user-derived value before f-string interpolation (matchup, date, str(game_id)), or render with st.write/st.dataframe instead of raw HTML."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3903,
+      "category": "xss-html-injection",
+      "severity": "med",
+      "claim": "validate_dataframe() warnings are interpolated as raw HTML (`{w}`) inside an unsafe_allow_html markdown block without escaping.",
+      "why_it_matters": "If any warning text includes a user-supplied column/value name (a common validator pattern), an uploaded CSV with a crafted header can inject markup executed in the browser.",
+      "suggested_fix": "Wrap with html.escape(w) or render warnings via st.warning()/st.write() instead of unsafe HTML."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3871,
+      "category": "xss-html-injection",
+      "severity": "med",
+      "claim": "meta.get('source') is passed through _mtext and dropped into HTML via rowline() without escaping; the source is typically an uploaded filename.",
+      "why_it_matters": "A filename like `<img src=x onerror=...>` becomes executable HTML in the Data Diagnostics card because rowline() emits it inside a span with unsafe_allow_html enabled.",
+      "suggested_fix": "html.escape the source string (and any other free-text rowline values) before rendering, or add escaping inside rowline()."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4288,
+      "category": "xss-csv-injection",
+      "severity": "med",
+      "claim": "_describe_event pulls shot_type / event_type / strength_state / zone_code straight from CSV rows; callers embed the returned string in HTML with unsafe_allow_html.",
+      "why_it_matters": "An adversarial CSV can put HTML into shot_type/event_type and it survives .replace('-', ' ').title() intact, so downstream markdown blocks render it as live HTML.",
+      "suggested_fix": "html.escape the row values inside _describe_event, or ensure every caller escapes the returned string before HTML interpolation."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3889,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Gate counts use `df[col].astype(bool)` \u2014 any non-empty string ('no', 'false', '0') becomes True, so string-encoded flag columns are systematically over-counted.",
+      "why_it_matters": "Data Quality \u2192 Gate Diagnostics shows inflated eligibility percentages when the uploaded CSV encodes gates as strings, undermining the whole 'source integrity' section it's meant to prove.",
+      "suggested_fix": "Coerce first: `pd.to_numeric(df[col], errors='coerce').fillna(0).astype(bool).sum()`, or explicitly map truthy strings before casting."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4132,
+      "category": "data-integrity",
+      "severity": "low",
+      "claim": "`g.loc[g['hmvi_score'].idxmax()]` will KeyError / raise if hmvi_score is all-NaN for a game (idxmax returns NaN and .loc[NaN] fails).",
+      "why_it_matters": "One game with all-null scores in an uploaded dataset takes down the entire Per-Game Breakdown render for the page.",
+      "suggested_fix": "Guard with `if g['hmvi_score'].notna().any()` and skip/annotate the game otherwise, or use `g.dropna(subset=['hmvi_score'])` before idxmax."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4421,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "_render_historical_game_timeline builds `merged`/`placed`/`planned_html`/`actual_html`/`interp`/`legend` then returns _render_historical_game_summary(game_df) \u2014 the timeline HTML is discarded.",
+      "why_it_matters": "Per-game expandable rows only show the summary; ~60 lines of planned-vs-actual marker code is dead and the promised 'planned vs actual' visual never renders.",
+      "suggested_fix": "Either return concatenated timeline + summary HTML, or delete the unused block (lines 4359\u20134420) if summary is the intended output."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4992,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "In the auc_val < 0.60 warning branch, `{lift_val:.2f}` is formatted unconditionally, but lift_val may be None (see path at 4966 where lift_headline='\u2014').",
+      "why_it_matters": "If AUC<0.60 and lift is missing, formatting raises TypeError: unsupported format string passed to NoneType.__format__ and the panel crashes.",
+      "suggested_fix": "Guard with a helper like `_fmt_num(lift_val, '\u2014', '{:.2f}')` before interpolating."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5004,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "In the else branch (AUC>=0.60 or None), `{lift_val:.2f}\u00d7` is emitted directly; lift_val can still be None here, causing a TypeError at render.",
+      "why_it_matters": "When the trainer returns AUC but not top10_event_lift (or AUC None), the holdout accuracy panel crashes for the user.",
+      "suggested_fix": "Use `_fmt_num(lift_val, '\u2014', '{:.2f}')` or conditionally build the sentence only when lift_val is not None."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4509,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`per = max(1, min(3, int(row.get('period', 1))))` clamps period 4/OT rows to 3, placing overtime events inside the P3 range of the timeline.",
+      "why_it_matters": "Timeline axis shows P1/P2/P3, so OT goals render on top of late-P3 events, mis-attributing the timing of high-value moments.",
+      "suggested_fix": "Allow period up to 4 and extend axis labels (add OT), or explicitly bucket OT anchored to the right with an OT label."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5117,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Reset filters' also pops `data_source_mode` from session state, resetting the Model Proof data source selection alongside the intended filters.",
+      "why_it_matters": "Users clicking Reset filters lose their uploaded CSV / local-path selection and pay a Sample Data reload cost they didn't ask for.",
+      "suggested_fix": "Remove `data_source_mode` from the pop loop so only tier/period/risk/demand filters are cleared."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4841,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Base-price sensitivity assumes alt_hmvi = total_hmvi * mult, but suggested prices commonly have floors/caps/tier constraints making pricing non-linear in base_price.",
+      "why_it_matters": "\u0394 shown at 0.8\u00d7/1.2\u00d7 can misstate revenue impact wherever non-linear pricing rules bind, which is misleading in a sponsor-facing view.",
+      "suggested_fix": "Recompute HMVI totals by calling the pricing pipeline with alt_base, or explicitly disclose the linear approximation."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4534,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`_thin` uses sorted({int(step*i) for i in range(target)}); duplicate indices collapse via the set so fewer than `target` items may be returned.",
+      "why_it_matters": "Comment promises 'up to 5 flagged + up to 5 missed, evenly sampled', but small collections lose markers unexpectedly, reducing timeline coverage.",
+      "suggested_fix": "Use np.linspace(0, len(items)-1, target, dtype=int) with an order-preserving dedupe, or iterate to collect target distinct indices."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4398,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Planned/actual overlap is computed via set intersection of hmvi_score rounded to 4 decimals \u2014 using scores as identity collapses ties and false-matches rows.",
+      "why_it_matters": "If this dead branch is ever re-enabled, overlap counts will silently drift when two faceoffs share an hmvi_score to 4 decimals.",
+      "suggested_fix": "Compute overlap on row indices (set(planned.index) & set(actual.index)) instead of score values."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5314,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "_preseason_team_options (5314-5319) is a verbatim duplicate of _extract_teams (5574-5581) \u2014 same column list, same filtering, same sort.",
+      "why_it_matters": "Two functions with identical bodies are a maintenance hazard: any team-source change (e.g. new column) has to be made in two places or silently drifts.",
+      "suggested_fix": "Delete _preseason_team_options and call _extract_teams(df) at line 5279 instead."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5427,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "The tier filter copies suggested_pricing_tier into a scratch column tier_share, filters on it, then drops it \u2014 the intermediate column is pure overhead.",
+      "why_it_matters": "Extra alloc + drop obscures intent; a reader has to mentally follow a column that never survives.",
+      "suggested_fix": "Replace with `if 'suggested_pricing_tier' in view.columns: view = view[view['suggested_pricing_tier'] == selected_inv]`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5653,
+      "category": "dead-code",
+      "severity": "low",
+      "claim": "`if diff is None: diff = pd.Series(0, index=df.index)` on line 5653 is unreachable \u2014 diff was just assigned from pd.to_numeric(...).abs() which always returns a Series.",
+      "why_it_matters": "Dead branches mislead readers into believing None is a live case and inflate cyclomatic complexity for no runtime benefit.",
+      "suggested_fix": "Delete the two lines (5653) or, if the guard is intended for the outer else-branch, move the None-check there."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5503,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Scenario comparison divides every row's recommended_price by its strategy_multiplier to strip it, then re-multiplies for each scenario \u2014 but strategy_multiplier is a single scalar across the whole forecast.",
+      "why_it_matters": "Per-row division/multiplication for a constant is wasted work and hides the fact that scenarios are a simple ratio of totals.",
+      "suggested_fix": "Compute `base_total = float(forecast['recommended_price'].sum()) / current_strategy_mult` once, then `total = base_total * PRESEASON_STRATEGY_ADJ[scen]` in the loop."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5199,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "The try/except in _flag wraps only `isinstance`/None/NaN checks \u2014 none of which can raise \u2014 so the except branch is unreachable.",
+      "why_it_matters": "Bogus try/except suggests to readers that the checks are fallible and obscures the fact that the fallthrough to str() handling is unconditional.",
+      "suggested_fix": "Drop the try/except: keep the two isinstance/None-NaN early returns, then fall through to the str().lower() check."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5566,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Weekday inference is gated by `sched['game_date'].astype(str).str.len().max() >= 8`, an oblique proxy for 'looks like a date'; pd.to_datetime(errors='coerce') already handles junk.",
+      "why_it_matters": "The length heuristic silently skips date columns shorter than 8 chars (e.g. '1/2/26') and is harder to reason about than just letting the parser coerce.",
+      "suggested_fix": "Drop the length guard and always run pd.to_datetime(..., errors='coerce').dt.day_name().fillna('') to populate weekday when missing."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5330,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Team-mask is built by initializing `mask = False` then OR-ing per-column Series \u2014 relies on scalar/Series OR promotion and is longer than a vectorized alternative.",
+      "why_it_matters": "The pattern is a common source of subtle bugs when team_cols is empty (mask stays False, `hist[False]` errors) and is harder to read than a single .any(axis=1).",
+      "suggested_fix": "Replace with `hist = hist[hist[team_cols].astype(str).eq(selected_team).any(axis=1)]` inside the `if team_cols:` branch."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6798,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Auto-fetch fires _fetch_nhl_schedule on every rerun of the text inputs \u2014 every keystroke in Team/Season triggers a network fetch attempt with no explicit Fetch button.",
+      "why_it_matters": "Users typing 'TOR' cause three partial fetches; typos hit the API. UX is confusing (loading state flickers) and can spam the endpoint despite the 1h cache claim.",
+      "suggested_fix": "Gate the fetch behind a st.button('Fetch schedule') or debounce until user submits; only call _fetch_nhl_schedule when both team+season inputs pass a basic validity check."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6725,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "SEASON_SEASON_DEFAULT is '20242025' while the sample and page title assume 2025-26; today's date is 2026-07-23 so the default fetches a two-year-stale season.",
+      "why_it_matters": "First-time users hitting Auto-fetch land on a completed prior season, contradicting the Sample schedule (Leafs 2025-26) and confusing the Season Planner narrative.",
+      "suggested_fix": "Set SEASON_SEASON_DEFAULT to the current active NHL season (e.g. compute from today) or at minimum '20252026' to match the sample data."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6739,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "The 'Schedule source' radio uses label_visibility='collapsed' with no surrounding heading, so screen-reader users and sighted users get no context about what the three options control.",
+      "why_it_matters": "This is the primary control on the page; hiding its label reduces discoverability and violates accessibility guidance for form controls.",
+      "suggested_fix": "Render a visible caption/heading like 'Schedule source' above the radio or use label_visibility='visible' with subdued styling."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6544,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "_season_package_price returns fits_budget='Yes' when budget is 0/None, but budget_gap is None \u2014 the 'fits' badge is misleading when no budget was set.",
+      "why_it_matters": "Sales users seeing 'Fits budget: Yes' with no gap value may misread this as a validated fit rather than 'no constraint provided'.",
+      "suggested_fix": "Return fit='N/A' (or 'No budget set') when budget is falsy so downstream UI can render an unambiguous state."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6084,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "_rate and _avg inside _season_historical_baseline are byte-identical closures (both take grouped per-game sums then .mean()); one of the two is dead duplication.",
+      "why_it_matters": "The names imply different semantics (rate vs average) but the math is the same, inviting future edits to change one and leave the other stale.",
+      "suggested_fix": "Delete _avg, use _rate for both loops, and rename to something honest like _per_game_mean."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6062,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "inferable_home = home_team.str.contains('tor|maple leafs') is a regex substring match; any team whose name contains 'tor' (e.g. 'Storm', 'Predator') would be mis-flagged as Toronto home.",
+      "why_it_matters": "When schedules include non-Leafs teams (multi-team pipelines) this silently mis-assigns home_or_away and skews forecasts/allocations.",
+      "suggested_fix": "Use word-boundary regex (r'\\btor\\b|maple leafs') or a set membership check against a known Toronto identifier list."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6818,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "uploaded = st.session_state.get('season_schedule_csv') if source_choice == 'Upload CSV' else None is assigned but never referenced afterward in the function.",
+      "why_it_matters": "Dead code confuses maintainers about whether upload state affects downstream branching.",
+      "suggested_fix": "Delete the line, or wire it into the ready/status computation if it was meant to gate behavior."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7197,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "`abs(hash(str(seed_str))) % len(pool_games)` is not deterministic across processes \u2014 Python str hash is randomized per interpreter (PYTHONHASHSEED), contradicting the docstring.",
+      "why_it_matters": "The same schedule game maps to a different pool game on every restart, so displayed 'top faceoff windows' and prices silently change between sessions, undermining reproducibility.",
+      "suggested_fix": "Use a stable digest, e.g. `int(hashlib.md5(str(seed_str).encode()).hexdigest(), 16) % len(pool_games)`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7469,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When `forecasted_revenue_low`/`_high` are missing, code silently fabricates a \u00b120% band around `fc_rev` and renders it as the model's confidence interval.",
+      "why_it_matters": "Users read the low\u2013high range as a real forecast band, but it is a hard-coded fiction whenever upstream columns are absent, hiding data drift and mis-communicating uncertainty.",
+      "suggested_fix": "Detect missing columns and either hide the band or explicitly label it as an assumed \u00b120% placeholder; do not fold synthetic bounds into the same visual."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7292,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`_elapsed` clamps period to `min(3, ...)` and positions are scaled by `e/60`, so any OT window (period \u2265 4) is silently rendered at the end of P3.",
+      "why_it_matters": "Overtime/shootout windows \u2014 often the highest-priced \u2014 are mispositioned on the timeline, so the visualization misrepresents when the marquee windows actually occur.",
+      "suggested_fix": "Allow period 4+ (widen denominator, e.g. 60 + 5*(period-3)) or explicitly draw an OT lane; do not fold OT into P3."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7421,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "If none of `home_team`/`away_team`/`opponent` columns exist, `tor_mask.any()` is False and `fc` is left unfiltered, yet the header still labels the list 'Leafs games only'.",
+      "why_it_matters": "In a schema regression the UI would silently show non-Leafs games under a 'Leafs only' banner, misleading sponsors making package decisions.",
+      "suggested_fix": "Track whether a TOR column was actually seen; if not, either show an empty state or drop the 'Leafs games only' claim."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7491,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`tone = {'High':..., 'Medium':..., 'Low':...}[conf_label]` (and again at 7615) raises KeyError for any confidence label outside those three (empty string, NaN, 'Unknown').",
+      "why_it_matters": "A minor upstream label change or a null in `pricing_confidence_label` crashes the entire season rankings render instead of degrading gracefully.",
+      "suggested_fix": "Use `.get(conf_label, 'primary')` and a matching fallback for `conf_meaning`; coerce label with a whitelist first."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7220,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`_reprice_windows_for_context` clips every window's final_price to a floor of `base_price=10000` regardless of tier, so Standard/low-tier windows priced below 10k get bumped up to 10k.",
+      "why_it_matters": "Distorts displayed prices and tier-mix economics: a Standard window can end up priced identically to a Premium one, corrupting the demo of tier-based pricing.",
+      "suggested_fix": "Remove the unconditional floor or use a tier-aware floor; if a floor is desired, apply it only to top/premium tiers."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7706,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`dl = str(filtered['home_or_away'].iloc[0]).lower() ...` reads home_or_away but assigns it to a variable named `dl` (demand-level) that is never used; `sponsor_demand` is derived independently from `risk`.",
+      "why_it_matters": "Dead/misnamed code implies data-model coupling that doesn't exist; a future refactor could wire the wrong field into pricing.",
+      "suggested_fix": "Delete the `dl = ...` line, or if a demand-level lookup was intended, wire it into `sponsor_demand` explicitly with a real column."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7420,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Leafs filter hard-codes `== 'TOR'`; any dataset that uses alternate abbreviations (e.g. 'TML', 'Toronto', 'tor') falls through to an empty mask.",
+      "why_it_matters": "Silent schema coupling: a data provider switch produces an empty rankings table with a misleading 'Leafs games only' label rather than an obvious error.",
+      "suggested_fix": "Match against a set of accepted aliases and normalize; if none match, log/show an explicit empty state."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8439,
+      "category": "xss-injection",
+      "severity": "high",
+      "claim": "Fields from mock_video_proof.csv (detected_logo_text, segment_description, moment_type, source_type) are interpolated directly into HTML rendered with unsafe_allow_html=True.",
+      "why_it_matters": "Any CSV row containing <script> or on* attributes will execute in the user's browser. If the CSV path is ever fed by user upload or external data, this is a stored-XSS sink.",
+      "suggested_fix": "html.escape() every r.get(...) value before f-string interpolation, or render via st.write / a component that escapes automatically."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8155,
+      "category": "xss-injection",
+      "severity": "high",
+      "claim": "premium_games strings built from home_team / opponent / away_team (user-uploaded schedule CSV) are interpolated into an HTML <ul> rendered with unsafe_allow_html.",
+      "why_it_matters": "Schedule CSVs are ingested from user input in Season Planner; a crafted team name containing HTML will execute JS in the Streamlit app for every viewer of the proposal.",
+      "suggested_fix": "html.escape(g) when composing games_html, and/or sanitize matchup pieces in _generate_package before storing on pkg."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8483,
+      "category": "xss-injection",
+      "severity": "med",
+      "claim": "Sponsor name looked up from mock_sponsors.csv is embedded directly into HTML grid rows via unsafe_allow_html without escaping.",
+      "why_it_matters": "Any sponsor_name value with markup would render as live HTML; the same lookup dict is also used at line 8432 for the gallery, doubling the exposure surface.",
+      "suggested_fix": "Escape name (and sponsor_id fallback) with html.escape before interpolation into the grid template."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8394,
+      "category": "data-model-integrity",
+      "severity": "med",
+      "claim": "_render_post_game_kpis dereferences alloc['delivery_status'], alloc['sponsor_fit_score'], alloc['make_good_required'] with no column-existence guard (only a None/length guard).",
+      "why_it_matters": "A CSV missing any of these columns throws KeyError and blows up the entire Post-Game Proof tab, instead of degrading to an empty state.",
+      "suggested_fix": "Guard each column access with `if col in alloc.columns`, mirroring the pattern already used for estimated_impressions on line 8397."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8546,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Make-goods-triggered KPI shows int(round(shortfall)) \u2014 i.e. the count of missed windows \u2014 but the label implies count of make-good actions.",
+      "why_it_matters": "Confuses users/execs reading the reconciliation card: a 10-window shortfall renders as '10 make-goods triggered' which overstates operational events.",
+      "suggested_fix": "Either relabel the tile to 'Windows to make-good' or compute a distinct make-good count (e.g. 1 event if shortfall>5, else 0)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8375,
+      "category": "security-hygiene",
+      "severity": "low",
+      "claim": "@st.cache_data on _load_video_proof / _load_sponsor_allocations / _load_sponsors_directory keys only on function args; file mtime and path are ignored.",
+      "why_it_matters": "If the underlying CSV is regenerated (e.g., after a data refresh) the app keeps serving stale content until process restart, which is misleading for a 'proof' surface.",
+      "suggested_fix": "Pass p.stat().st_mtime (or a hash of the file) as an argument to the cached function, or set ttl= to invalidate."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8167,
+      "category": "xss-injection",
+      "severity": "low",
+      "claim": "pkg['sponsor_paragraph'] and pkg['internal_notes'] are injected into HTML; sponsor_paragraph interpolates preset['pitch'] and contexts, internal_notes interpolates numeric-format strings.",
+      "why_it_matters": "Currently sourced from constants, but future edits to SPONSOR_CATEGORY_PRESETS['pitch'] or category names by non-security-aware contributors would silently gain HTML execution power.",
+      "suggested_fix": "Escape the interpolated segments, or use st.write / a plain-text container for the sponsor paragraph and internal notes blocks."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 718,
+      "category": "error-handling",
+      "severity": "high",
+      "claim": "Six consecutive bare `try: ... except Exception: pass` blocks silently swallow every failure in HMVI/pricing/feature/prediction steps, leaving downstream columns missing with no signal.",
+      "why_it_matters": "Silent failure hides data-model regressions and produces incomplete rows that later code (e.g. summary aggregates) treats as valid, corrupting KPIs.",
+      "suggested_fix": "Log the exception (or at least record failed stages in the returned summary) instead of unconditionally passing; narrow the except clauses to expected errors."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 566,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Docstring says FPR hard constraint is 15% but code enforces `fpr <= 0.18` in both the score curve (587) and hard_ok gate (589).",
+      "why_it_matters": "Comment/behaviour mismatch will mislead reviewers tuning risk and let profiles above the stated 15% FPR ceiling ship as 'eligible'.",
+      "suggested_fix": "Either lower the thresholds to 0.15 or update the docstring to reflect the true 18% limit."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 651,
+      "category": "dead-code",
+      "severity": "med",
+      "claim": "`calculate_hidden_upside_score` is a pure one-line alias returning `calculate_hidden_danger_score(row)` verbatim - two names for the same value invite drift.",
+      "why_it_matters": "Callers reading `hidden_upside` assume it's an independent signal; any future divergence in one function will silently break the alias contract.",
+      "suggested_fix": "Remove the alias and have callers reference `calculate_hidden_danger_score` directly, or make upside a genuinely distinct computation."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 710,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`if 'hmvi_score' in out.columns and 'moment_market_score' not in out.columns` - `moment_market_score` was just dropped via `stale_present` on line 709, so the second clause is always true.",
+      "why_it_matters": "Reads as guarded logic but is effectively unconditional, obscuring intent and hiding a latent bug if STALE_CALC_COLUMNS ever changes.",
+      "suggested_fix": "Drop the vacuous condition: `if 'hmvi_score' in out.columns: out = out.drop(columns=['hmvi_score'])`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 584,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`score_top10 = min(1.0, max(0.0, (top10 - 1.0) / 1.0))` divides by 1.0 (no-op) and reimplements clamp; nearby lines reinvent the same clamp pattern.",
+      "why_it_matters": "Duplicated clamp logic and dead arithmetic make the ranking formula harder to audit; a `_clamp01` helper already exists 20 lines below.",
+      "suggested_fix": "Replace with `score_top10 = _clamp01(top10 - 1.0)` and use `_clamp01` for `recall`, `lift/200`, etc."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 612,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`str(row.get('event_sequence_speed','low')).lower()` is computed twice on lines 612-613; same pattern repeats around brand_safety_risk elsewhere.",
+      "why_it_matters": "Duplicated normalization is minor perf and reads as fragile - a typo in one branch drifts silently.",
+      "suggested_fix": "Bind once: `speed = str(row.get('event_sequence_speed','low')).lower()` then branch on `speed`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 774,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`tuple(sorted(df.columns))[:6] + tuple(sorted(df.columns))[-6:]` calls `sorted` twice on every fingerprint call.",
+      "why_it_matters": "Wasted work on the hot cache-key path; also makes intent (grab first/last 6 columns) less clear.",
+      "suggested_fix": "`cols = tuple(sorted(df.columns)); col_sig = (len(df.columns), cols[:6] + cols[-6:])`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 524,
+      "category": "code-structure",
+      "severity": "low",
+      "claim": "Top-level `from src.config import ...` sits mid-file after several function defs (line 524), while other imports inside `process_moment_market_dataset` are done lazily inside the function.",
+      "why_it_matters": "Mixed lazy/eager import style makes circular-import risk unclear and hides module dependencies from static tools.",
+      "suggested_fix": "Move all module-level imports (including src.config) to the top of the file; drop the redundant local `import pandas as _pd` inside process_moment_market_dataset."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1077,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "Reconcile uses observed = visible_seconds*(1+0.5*replay), but derive_sponsor_value_target's ground-truth uses (1+1.0*replay). The two definitions of 'observed value' disagree.",
+      "why_it_matters": "Residuals and label targets are on different scales, so model training and post-hoc reconciliation are systematically miscalibrated; make-good triggers and RMSE will be wrong.",
+      "suggested_fix": "Define one constant (e.g. REPLAY_MULTIPLIER) and use it in both derive_sponsor_value_target (line 833) and reconcile_video_proof (line 1077)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 979,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "Bootstrap intervals predict on the full X including rows that were in each bag's bootstrap sample (~63% overlap per bag), so 10/90 quantiles are in-sample and far too narrow.",
+      "why_it_matters": "The docstring promises an 'honest empirical interval' replacing fixed margins, but the intervals systematically understate uncertainty, giving false confidence to sponsor-value pricing.",
+      "suggested_fix": "Use out-of-bag prediction: for each bag record predictions only on rows not in idx, then aggregate quantiles over OOB predictions per row (mask unseen bags)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 837,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When video_proof is provided but only covers a subset of moment_ids, label has NaN for unmatched rows; branch is skipped because isna().all() is False, so NaN labels flow into sponsor_value_next_30_sec.",
+      "why_it_matters": "Partial video-proof coverage silently corrupts the target column with NaN; downstream training fills with mean, hiding a data-integrity bug from users.",
+      "suggested_fix": "Fall back to the bootstrap proxy for rows where label is NaN (row-wise combine_first), not only when the entire column is NaN."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 906,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Fallback `groups = df.get('game_id', _pd.Series(range(len(df))))` returns a default-indexed Series when df.index isn't 0..N-1; GroupKFold receives misaligned groups.",
+      "why_it_matters": "If df was filtered/reindexed upstream, groups won't align with X rows and CV folds will be nonsense, degrading OOF predictions and metrics silently.",
+      "suggested_fix": "Use `df['game_id'].values if 'game_id' in df.columns else _np.arange(len(df))` so groups are positional and length-matched."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 800,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Comment says 'Bounded LRU-ish' but eviction is pure FIFO \u2014 cache hits don't reorder entries, so hot items get evicted before cold ones.",
+      "why_it_matters": "Under repeated retraining with rotating fingerprints, frequently-used models get evicted, negating the caching benefit the docstring advertises.",
+      "suggested_fix": "On cache hit, `_PREDICTIVE_LAYER_CACHE.move_to_end(fp)` (use OrderedDict) or drop the LRU claim from the comment."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 833,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Wrapping `.isin([...]).astype(int)` in `_pd.to_numeric(..., errors='coerce').fillna(0)` is a no-op; the inner expression already yields int 0/1 with no NaNs.",
+      "why_it_matters": "Dense, unreadable expression obscures the actual replay-multiplier logic; hides intent from future maintainers touching the target definition.",
+      "suggested_fix": "`replay_bit = vp['replay_visible'].astype(str).str.lower().isin(['true','1','yes']).astype(int); vp['_vp_value'] = seconds * (1.0 + replay_bit)`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 902,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "In holdout mode, `p[~mask] = _fit_predict(X[~mask], y[~mask], X[~mask])` returns in-sample predictions for train rows, contaminating any downstream calibration or plotting that assumes OOF-like predictions.",
+      "why_it_matters": "Users of `p_sponsor_value` on train rows see optimistic predictions; UI charts or reliability diagrams mixing train+holdout rows will look artificially strong.",
+      "suggested_fix": "Either set p[~mask] = np.nan and document holdout-only predictions, or produce OOF predictions on the train side via an inner KFold."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1505,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "late_flag uses bitwise OR between (period in 3/OT) and (mins<=5), but every other late definition in this file (lines 1407, 1476) uses AND \u2014 semantics diverge.",
+      "why_it_matters": "late_game_pressure, trailing_pressure, late_x_close, late_x_pp, late_x_trailing all consume this flag; OR flags any early-period row where minutes_remaining<=5, inflating 'late' features.",
+      "suggested_fix": "Use AND to match late_period on line 1476: late_flag = ((period.isin(['3','OT'])) & (mins <= 5)).astype(int)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1500,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "momentum_index = pressure_index_full - prior_pressure, but prior_pressure silently defaults to 0 when neither prior_window_pressure nor pressure_index_prev exist \u2014 momentum_index degenerates to pressure_index_full.",
+      "why_it_matters": "Two 'independent' ranking features become the same value, giving the model a phantom signal and doubling its weight without any actual change-detection information.",
+      "suggested_fix": "Track whether prior_pressure column existed; if absent, drop momentum_index or set to NaN/0 with an explicit missing flag instead of duplicating pressure_index_full."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1290,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "False-Positive Risk incremental is asymmetric: any nonzero final_price below base_price yields 0, but final_price==0 yields -base_price*0.15. Risk depends on data presence, not risk.",
+      "why_it_matters": "A row with final_price=$9,000 (below base $10k) reports zero downside, while an identical row missing final_price reports -$1,500 downside \u2014 nonsensical revenue-bridge accounting.",
+      "suggested_fix": "Use a single expression, e.g. incremental = -max(0.0, (final_price or base_price) - base_price) * 0.5 - (0.15 * base_price if not final_price else 0)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1501,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "hd_for / sh_att.replace(0, 1).where(sh_att > 0, 1) chains replace-then-where redundantly; both branches produce identical values because .replace already substitutes zeros with 1.",
+      "why_it_matters": "Obscure expression duplicated on line 1502 makes intent unclear and invites future edits that break divide-by-zero safety.",
+      "suggested_fix": "Replace both with a single sh_att.clip(lower=1) denominator: (hd_for / sh_att.clip(lower=1)).clip(0, 5)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1311,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Empty-df branch assigns _pd.Series(dtype=...) with no index to df columns; for a non-empty df with 0 columns this misaligns, and dtype selection uses two != comparisons that could be a set membership.",
+      "why_it_matters": "Downstream code inspecting selected_score/incremental_revenue_estimate dtypes may see object where float is expected when df has rows but len==0 checks aren't quite what's meant.",
+      "suggested_fix": "Use df[c] = _pd.Series([], dtype=float if c in {'selected_score','incremental_revenue_estimate'} else object, index=df.index)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1315,
+      "category": "efficiency",
+      "severity": "low",
+      "claim": "apply_revenue_bridge uses df.apply(..., axis=1) row-wise, invoking Python per row and per row calling multiple .get + regex/isinstance checks in _rb_is_sponsor_hold and _rb_row_score.",
+      "why_it_matters": "For game-week frames with tens of thousands of rows this is 10-100x slower than a vectorized implementation and dominates Streamlit rerun latency.",
+      "suggested_fix": "Vectorize: compute score/label/sponsor_hold as columns, then use np.select/where to fill the five output columns in one pass."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1844,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "Isotonic calibrator is fit on in-sample train predictions (p_train from a model that already saw those labels), then applied to held-out test \u2014 produces overconfident/near-identity mapping.",
+      "why_it_matters": "In chronological-holdout mode, the reported brier/ece/precision are computed against a calibrator that trivially fits its own training set, hiding real miscalibration on future data.",
+      "suggested_fix": "Generate p_train via cross_val_predict (or an internal K-fold on the train side) and fit IsotonicRegression on those OOF predictions before transforming p_test."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1639,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "When the stacked blend wins (best_name=='stack'), the feat_importance branch falls through to the LogisticRegression else clause and reports LR coefficients as if they explained the stack.",
+      "why_it_matters": "Users see feature importances that do not correspond to the winning model, undermining trust and downstream investigation of drivers.",
+      "suggested_fix": "Special-case best_name=='stack' (e.g., weight-average per-model importances, or report each component's top features) or label the importances with the actual model used."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1681,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "Fallback calibration bins p_raw and computes smoothed rates from y.values across the full dataset (no fold split), producing in-sample calibration that leaks labels into p_cal.",
+      "why_it_matters": "If the OOF isotonic loop raises, the code silently swaps to a leaky calibrator, then downstream AUC/brier/ECE and threshold selection use over-optimistic p_cal.",
+      "suggested_fix": "Keep the per-fold structure in the fallback: fit bin-smoothed rates on tr indices only and apply to te; or return an error/None instead of a leaky calibrator."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1602,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "The _splits() except branch drops group-awareness and returns KFold splits, so if the primary splitter raises, folds can mix rows from the same game_id (leakage across game boundaries).",
+      "why_it_matters": "Silent fallback from GroupKFold to random KFold inflates AUC because within-game correlations bleed across train/test; failure is hidden by a bare except.",
+      "suggested_fix": "Log the exception, and if _use_groups is True, retry with a group-preserving splitter (e.g., GroupShuffleSplit) rather than plain KFold; otherwise raise."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1840,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "holdout_mask is coerced via pd.Series(...).astype(bool) without checking dtype \u2014 arbitrary strings/objects become True, and NaN-bearing masks silently become all-True, changing which rows are 'held out'.",
+      "why_it_matters": "Callers passing a wrong-shaped or NaN-containing mask get silently wrong holdout partitioning and misleading metrics rather than a validation error.",
+      "suggested_fix": "Validate that holdout_mask is boolean-typed (or {0,1}) with no NaN and length == len(df); raise ValueError otherwise instead of coercing."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1712,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "The safe-threshold rescue only fires when FPR exceeds 0.18, but the primary selector uses min_fpr_allowed=0.175 \u2014 a threshold with FPR in (0.175, 0.18] is accepted without correction.",
+      "why_it_matters": "The advertised FPR cap of 17.5% is not actually enforced; operating points can slip through with FPR up to 18% and be reported as 'within cap'.",
+      "suggested_fix": "Use the same numeric cap (e.g., 0.175) in both _select_threshold and the safe_thr rescue, or thread a single cap constant through both."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2142,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "`k = int(actual[mask].sum())` truncates continuous 0-1 actuals to 0 when values are fractional-sum-below-1, and loop recomputes `band==b` per row (O(n^2)).",
+      "why_it_matters": "When src is a 0-1 probability and hits the else branch, int() zeroes fractional evidence so smoothed collapses toward alpha*prior/(nb+alpha), biasing calibrated columns.",
+      "suggested_fix": "Compute band aggregates once via groupby; use float sums: `s_b=(actual[mask].sum()+alpha*prior)/(nb+alpha)` and map band->s_b onto df.index."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2257,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "`keep = keep | score.index.isin(top_extra)` ORs a pandas Series with a raw numpy array from Index.isin; result may not align by index and can corrupt the reserve mask.",
+      "why_it_matters": "Reserve drives the Clutch/Iconic Reserve tier with pricing_band up to 10x; a misaligned OR can mislabel rows and inflate prices on wrong moments.",
+      "suggested_fix": "Use `keep = keep | pd.Series(df.index.isin(top_extra), index=df.index)` to guarantee index-aligned boolean OR."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2074,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Docstring says weights 0.40/0.25/0.20/0.15 but actual weights on line 2084 are {cal:0.70, hu:0.15, pr:0.10, sb:0.05}.",
+      "why_it_matters": "Reviewers reason about ensemble from the docstring; a hidden 70% weight on p_cal changes model behavior and product interpretation entirely.",
+      "suggested_fix": "Update the docstring or restore intended weights; extract weights to a named constant so drift can't happen silently."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2136,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`if raw.dropna().max() and raw.dropna().max() > 1:` treats max()==0 as falsy (skips binarization) and returns NaN (truthy) when raw is all-NaN, so branch selection is unreliable.",
+      "why_it_matters": "Silent branch mis-selection produces inconsistent semantics across mapping columns (0-100 scores vs 0-1 probs), corrupting calibrated outputs.",
+      "suggested_fix": "Compute mx once; branch on `pd.notna(mx) and mx > 1` explicitly. Consider deciding scale from column name/config, not runtime max."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2190,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`_period.isin(['3','OT'])` misses NHL feeds encoding OT/SO as period 4/5; after astype(str) they become '4'/'5' and are excluded from late-close detection.",
+      "why_it_matters": "late_close_pressure feeds Hidden Upside and pricing tiers; missing OT suppresses upside during the highest-value late moments.",
+      "suggested_fix": "Treat any period>=3 or containing 'OT'/'SO' as late: `(_mins<=5)&((_period.isin(['3','OT']))|(pd.to_numeric(_period,errors='coerce')>=3))`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2012,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`arctan2(|y|, dx.replace(0,1e-6))` forces angle~90\u00b0 when the shooter is on the goal line, so on-goal-line shots register as highest angle rather than lowest.",
+      "why_it_matters": "Crease-area shots are the highest-danger events; forcing angle=90\u00b0 there makes shot_location_danger collapse toward 0 at the most dangerous locations.",
+      "suggested_fix": "Use `np.where(dx==0, 0.0, degrees(arctan2(|y|,dx)))` or clip dx to a minimum only when |y|>crease width so on-goal-line shots keep small angle."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2216,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`_tag` uses an `if False else` ternary \u2014 the True branch is dead code, and the helper is a convoluted way to concatenate '; '-joined reasons.",
+      "why_it_matters": "Dead branches obscure intent and invite future edits to touch the wrong side; the current form is hard to audit.",
+      "suggested_fix": "Replace with straight body: `reasons = reasons.mask(mask, (reasons + '; ' + txt).where(reasons.ne(''), txt))`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2160,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Empty-df early return sets every stale col to `pd.Series(dtype=object)` including numeric cols like pricing_band and boolean gates.",
+      "why_it_matters": "Callers that do arithmetic or comparisons on pricing_band assume consistent dtype; object dtype on empty frames can propagate object dtype via concat.",
+      "suggested_fix": "Assign per-column dtypes matching the non-empty path (float for pricing_band, bool for gates, string for inventory_class/reason)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2411,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "When prob column or prob_threshold is absent, prob_gate is set to all-True, so `score_gate | prob_gate` is always True and the score/visibility/replay gate is effectively bypassed.",
+      "why_it_matters": "evaluate_threshold_profile silently classifies every non-high-risk window as sellable when a caller omits `prob_threshold`, producing misleading precision/recall/revenue metrics.",
+      "suggested_fix": "Only OR with prob_gate when a probability column AND prob_thr both exist; otherwise fall back to score_gate alone rather than a vacuously-True mask."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2417,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`d.get(\"sponsor_fit_score\", pd.Series([75]*len(d)))` returns a fallback Series with a default 0..N-1 RangeIndex, which will misalign against d.index (which may be non-contiguous) during `&`.",
+      "why_it_matters": "When the dataframe has non-default index (post-filter/groupby), fallback comparisons produce NaN/misaligned booleans and score_gate silently drops rows.",
+      "suggested_fix": "Pass `index=d.index` on the fallback Series (same for visibility_score default of 0), or use `d[col] if col in d else scalar`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2645,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Attribution shares use `weight / sum(|weight|)` where weight is signed; components therefore do NOT sum to `suggested_price` as the docstring (lines 2587-2589) promises.",
+      "why_it_matters": "Downstream UI/reporting that trusts the docstring will show a reconciliation gap; negative log_terms shrink the attributed total below `signal_dollars`.",
+      "suggested_fix": "Attribute using positive-only weights (clamp neg to 0) and normalize by their sum, or renormalize so `sum(shares)==1`, matching the exact-attribution claim."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2467,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`is_sellable_premium` is ~40 lines of five near-identical threshold checks that could be a small table-driven loop.",
+      "why_it_matters": "Repetition doubles the surface area for typos/threshold drift and makes adding a criterion an invasive change; the current code is ~3x its needed size.",
+      "suggested_fix": "Define checks as `[(name, value, threshold, label_fmt)]` and iterate, appending pass/fail reasons and AND-ing into `passes`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2337,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Opportunistic multiplier at line 2337 uses `(hidden_upside-70)/30`, but the gate accepts hidden_upside as low as 65, so the multiplier can drop below the intended 1.25 floor (e.g. ~1.125 at hu=65).",
+      "why_it_matters": "classify_inventory at line 2379 uses the same formula but gates at `>=70`; the two classifiers diverge and one produces sub-floor multipliers.",
+      "suggested_fix": "Clamp the delta at 0 via `max(0, hidden_upside-70)/30` (mirroring the package branch on line 2340) or align the gate to `hidden_upside>=70`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2670,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`explanation` prepends `tier + \" tier\"` even when tier_dollars is 0 or negative (tier == 'Standard' with floor_mult 1.0), producing misleading one-liners like 'Standard tier \u00b7 ...'.",
+      "why_it_matters": "UX/reporting confusion \u2014 a Standard-tier moment is labeled with tier as its top driver even though the tier contributed nothing.",
+      "suggested_fix": "Only prepend the tier label when `tier_dollars > 0`; otherwise start explanation with the top positive signal drivers."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 13,
+      "category": "security_hygiene",
+      "severity": "med",
+      "claim": "Anthropic() is initialized with api_key=os.environ.get('ANTHROPIC_API_KEY') which returns None silently if unset, deferring a confusing auth error.",
+      "why_it_matters": "A missing env var produces a cryptic 401 at request time instead of a clear startup failure, making misconfiguration hard to diagnose.",
+      "suggested_fix": "Raise a clear RuntimeError at import/init time if ANTHROPIC_API_KEY is unset, or rely on the SDK's default env resolution and validate presence explicitly."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 84,
+      "category": "security_hygiene",
+      "severity": "high",
+      "claim": "save_html writes model-generated HTML to a file then opens it in the user's browser without any sanitization, executing arbitrary HTML/JS from Claude output locally.",
+      "why_it_matters": "A prompt-injected or malicious system prompt could produce scripts, iframes, or exfiltration payloads that run in the user's browser at file:// origin.",
+      "suggested_fix": "Sanitize with a strict allow-list, sandbox the iframe, or at minimum warn users and require an explicit --open flag; do not auto-open untrusted HTML."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 20,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "save_html writes files without specifying encoding, relying on platform default which can corrupt non-ASCII HTML on Windows.",
+      "why_it_matters": "Non-UTF-8 default encodings on some platforms can silently mangle HTML content or fail on emoji/unicode from the model.",
+      "suggested_fix": "Pass encoding='utf-8' to open() when writing generated HTML."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 45,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Model id 'claude-sonnet-4-6' does not correspond to any published Anthropic model name and will 404 at call time.",
+      "why_it_matters": "The script will fail with an obscure API error rather than doing useful work; the naming also implies a nonexistent version to readers.",
+      "suggested_fix": "Use a valid model id (e.g., 'claude-sonnet-4-5' or the current released alias) and prefer sourcing it from an env var/config."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_pbp_windows.py",
+      "line": 64,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "HTTP requests use a spoofed 'Mozilla/5.0 (moment-market-pbp-builder)' User-Agent instead of an honest identifier for the NHL API.",
+      "why_it_matters": "Impersonating a browser is discouraged, can violate API acceptable use, and hinders debugging/rate-limit contact on the provider's side.",
+      "suggested_fix": "Use an honest UA like 'moment-market-pbp-builder/1.0 (+contact-email)' without the Mozilla prefix."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_pbp_windows.py",
+      "line": 297,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Relative --out paths are resolved against the repo root (parent.parent of the script) with no sandboxing, so '../../../etc/foo.csv' would escape the repo.",
+      "why_it_matters": "In automated pipelines a caller-supplied path could write outside the intended data directory; low risk for a dev tool but worth constraining.",
+      "suggested_fix": "Resolve the final path and assert it stays under data/raw (or another whitelist) before creating parents and writing."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_schedule.py",
+      "line": 55,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Schedule fetch retries swallow all requests.RequestException without logging, so transient TLS/DNS/proxy issues are invisible.",
+      "why_it_matters": "Silent retry loops hide misconfiguration, network tampering, or upstream outages from operators of the ETL.",
+      "suggested_fix": "Log the exception (type + message, not full trace) on each retry so operators can distinguish 404 from network failure."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_mock_data.py",
+      "line": 347,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Mock CSVs are opened without encoding='utf-8', so sponsor names/contexts containing non-ASCII characters could be written using platform-default encoding.",
+      "why_it_matters": "Cross-platform reproducibility of fixture data can break silently; consumers assuming UTF-8 may mis-parse names on Windows locales.",
+      "suggested_fix": "Pass encoding='utf-8' to all csv open() calls in _generate_sponsors, main, and _generate_allocations."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/01_hmvi_scoring.ipynb",
+      "line": 2,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "cell-7 casts high_value_event_next_30_sec and goal_next_30_sec directly to int without null handling; any NaN will raise IntCastingNaNError and abort the notebook.",
+      "why_it_matters": "Outcome columns in raw CSV may be missing for windows near end-of-game; a single NaN breaks correlation output that the notebook exists to produce.",
+      "suggested_fix": "Use .fillna(False).astype(int) or .astype('Int64') and coerce, or guard with .dropna(subset=[...]) before the corr() call."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 6,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "cell-6 divides revenue_top_20 by total_revenue_all with no zero-guard; if final_price is all zero/empty (e.g. after upstream schema change) the notebook raises ZeroDivisionError.",
+      "why_it_matters": "Back-test notebook is used for validation runs on partial datasets; a divide-by-zero here masks the more useful diagnostic of an empty revenue frame.",
+      "suggested_fix": "Compute pct = revenue_top_20 / total_revenue_all if total_revenue_all else float('nan') and print accordingly."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 4,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "cell-4 assumes every entry in results['segments'] carries both hve_lift_vs_avg and goal_lift_vs_avg keys; a segment missing either key (e.g. undefined baseline) will KeyError.",
+      "why_it_matters": "Back-test module may legitimately omit a lift metric when denominator is zero; the notebook then fails instead of surfacing the gap.",
+      "suggested_fix": "Use seg.get('hve_lift_vs_avg') and seg.get('goal_lift_vs_avg'), or filter segments that lack the required keys before building lift_data."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 6,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "int(len(df) * 0.2) truncates toward zero, so datasets with <5 rows yield top_20_df with 0 rows and a misleading '0.0% of total revenue' result rather than an error.",
+      "why_it_matters": "Small dev samples silently produce a zero-numerator ratio that looks like real output, hiding that the top-20% slice is empty.",
+      "suggested_fix": "Use max(1, int(round(len(df) * 0.2))) or assert len(df) >= 5 before running the revenue comparison."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 68,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Pricing tier HMVI ranges use integer-only boundaries (0-25, 26-45, 46-65...) leaving gaps for fractional scores like 25.4 or 45.7.",
+      "why_it_matters": "HMVI is computed from weighted floats so non-integer scores are expected. Docs give no rule for values in the gaps, causing implementer ambiguity.",
+      "suggested_fix": "State inclusive/exclusive bounds explicitly (e.g. 'Standard <=25, Elevated 25<x<=45, ...') or document that scores are rounded before tier assignment."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 46,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Design system defines a 7th tier color --tier-upside 'Opportunistic Upside' that does not appear in README's pricing tier table.",
+      "why_it_matters": "Docs disagree on the tier taxonomy; a dev implementing pricing from README will miss the Upside tier, while a UI dev styling from DESIGN_SYSTEM will render a tier that has no pricing rule.",
+      "suggested_fix": "Add Opportunistic Upside to README's Pricing Tiers table (with range + multiplier) or remove --tier-upside from the design tokens."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 11,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "README highlights a 'sponsor credit bank simulator' feature that is not reflected anywhere in DESIGN_SYSTEM.md's four-tab IA (Overview/Explorer/Portfolio/Validation).",
+      "why_it_matters": "Developers cannot tell which tab hosts the credit bank simulator, contradicting the 'One metric, one home' rule and creating placement ambiguity.",
+      "suggested_fix": "Either name the tab that owns the credit bank simulator in DESIGN_SYSTEM section 7, or drop the feature bullet from README until IA is decided."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 13,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Typography specifies non-standard font-weights (450, 650) for Plus Jakarta Sans, which only renders correctly with a variable font build.",
+      "why_it_matters": "If the loaded font is the static-instance version (common on Google Fonts default embeds), browsers snap to 400/700 and hierarchy collapses, breaking the intended visual system.",
+      "suggested_fix": "Either require the variable font file explicitly ('load Plus Jakarta Sans VF, wght 200..800') or snap the scale to standard weights (400/500/600/700)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 41,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Project Structure lists a top-level notebooks/ directory but README gives no hint of its contents or purpose beyond 'Jupyter exploration'.",
+      "why_it_matters": "New contributors cannot tell if notebooks are authoritative examples, throwaway scratch, or required for install; ambiguity hurts onboarding.",
+      "suggested_fix": "Add one sentence describing whether notebooks are examples/demos or exploration-only, or remove the entry if the directory is not shipped."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/requirements.txt",
+      "line": 1,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Dependencies use only lower bounds (pandas>=2.0.0, numpy>=1.24.0, ...) with no upper caps or pinned versions.",
+      "why_it_matters": "A fresh `pip install -r` months from now can pull incompatible majors (e.g. numpy 3.x, streamlit 2.x), breaking the documented Streamlit run command for new devs.",
+      "suggested_fix": "Pin an upper bound per package (e.g. 'pandas>=2.0,<3') or provide a lockfile (requirements.lock / uv.lock) alongside for reproducible installs."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 27,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "The 'Running Scoring Directly' snippet imports from `src.scoring` / `src.data_loader` but README never tells the user to run from repo root or set PYTHONPATH.",
+      "why_it_matters": "Copy-pasting the example from any subdir or a notebook will raise ModuleNotFoundError; there is no setup.py/pyproject mentioned to install `src` as a package.",
+      "suggested_fix": "Add a note 'run from repo root' or provide a pyproject.toml/setup.cfg exposing `src` as an importable package (or rename imports to use a proper package)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 83,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Empty-state copy is defined only as a single generic string; no guidance for distinct empties (no-uploads, no-permission, back-test not-yet-run).",
+      "why_it_matters": "All empty surfaces will read identically ('reset filters'), which misleads users when the real cause is missing data upload or a not-yet-run job, hurting task recovery.",
+      "suggested_fix": "Enumerate 2-3 empty-state variants (no data source, filter-empty, computation-pending) with the recommended primary action for each."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 39,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "OT-overtime mismatch check uses `!= True`; strings like 'True'/'1' or NaN are treated as mismatched even though safe_bool would accept them.",
+      "why_it_matters": "Produces spurious validation warnings on realistic inputs where overtime is a string/1/NaN, inconsistent with safe_bool used everywhere else.",
+      "suggested_fix": "Apply safe_bool row-wise: `ot_rows[~ot_rows['overtime'].apply(safe_bool)]` to match the rest of the module's coercion semantics."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 322,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Excluded-context check uses substring `e in ctx`; short tokens (e.g. 'ot','pk') falsely match inside unrelated words like 'shot' or 'pick', triggering -20.",
+      "why_it_matters": "Legitimate moments get -20 sponsor-fit penalties from spurious substring hits, distorting rankings and sponsor allocation.",
+      "suggested_fix": "Tokenize ctx (split on non-word) and test word membership, or require boundary regex match instead of naive `in`."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 349,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "brand_safety else branch awards +10 whenever bs_req is anything other than 'strict'/'standard' (e.g. 'relaxed'), even when risk=='high'.",
+      "why_it_matters": "Unknown/typo'd brand_safety_requirement values silently give high-risk moments a positive bonus, defeating brand safety intent.",
+      "suggested_fix": "Handle unknown bs_req explicitly or penalize high risk regardless of bs_req; only award +10 when risk is low."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 331,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Partial-credit threshold `vis >= vis_req - 15` (and replay line 341) can be satisfied at vis=0 when vis_req<=15, giving free points.",
+      "why_it_matters": "Low visibility moments receive 8/5 undeserved fit points whenever the sponsor's requirement is modest, inflating fit scores.",
+      "suggested_fix": "Also require vis > 0 (or a floor), e.g. `vis > 0 and vis >= vis_req - 15`, before awarding partial credit."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 142,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`recent_high_danger_chances_for` contributes to both scoring_probability (line 120) and momentum (line 142); same signal double-counted in the total.",
+      "why_it_matters": "Moments with HD chances gain 6 pts instead of 3 relative to peers, biasing the hockey moment score toward one input.",
+      "suggested_fix": "Drop it from one bucket, or halve the awarded points in each, so the signal contributes once to the 100-point total."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3166,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "Delta uses `rules_auc or 0` so missing rules AUC yields a phantom green \u0394 equal to the trained AUC.",
+      "why_it_matters": "Diagnostic falsely shows trained layer beats rules by a huge margin when rules AUC is unavailable, misleading governance.",
+      "suggested_fix": "Guard on rules_auc is not None before computing delta; render '\u2014' when rules_auc is missing."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3046,
+      "category": "leakage",
+      "severity": "high",
+      "claim": "Retrains event layer on `scored`, which already carries p_event_calibrated / event_prediction_score / p_event_model columns.",
+      "why_it_matters": "If _event_feature_frame does not drop those, diagnostic trains on prior predictions, inflating AUC/lift shown in the card.",
+      "suggested_fix": "Retrain from the pre-scoring frame; assert p_event_* columns are excluded from feature frame."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2907,
+      "category": "calibration-integrity",
+      "severity": "med",
+      "claim": "Fail-safe overwrites `p_event_calibrated` with raw `hmvi_score/100`, a rules ranking, not a calibrated probability.",
+      "why_it_matters": "Downstream code treating p_event_calibrated as calibrated event probability consumes miscalibrated values under fallback.",
+      "suggested_fix": "Store rules ranking under a distinct column (e.g. p_event_rules); do not repurpose p_event_calibrated."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2952,
+      "category": "data-integrity",
+      "severity": "med",
+      "claim": "`leak` flag equates mere presence of the outcome column with 'Outcome held out'.",
+      "why_it_matters": "Leakage Check card can claim outcomes are held out even when outcome-derived columns leak into features.",
+      "suggested_fix": "Drive the badge from leakage_status(...) outcome/sponsor_side lists, not a naive `col in df.columns` heuristic."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2911,
+      "category": "data-integrity",
+      "severity": "med",
+      "claim": "`leakage_status(df)` runs on the original df, not the transformed `d` used for training.",
+      "why_it_matters": "Leaked columns injected during rolling/event/ensemble steps go unreported, understating true leakage risk.",
+      "suggested_fix": "Call leakage_status on the transformed `d` after feature-engineering steps and surface both views."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/backtest.py",
+      "line": 143,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "backtest_to_dataframe formats overall rates with :.1% even when they are None, raising TypeError.",
+      "why_it_matters": "run_backtest sets these keys to None when target cols are absent; the display helper then crashes instead of rendering.",
+      "suggested_fix": "Guard each rate before formatting; use '-' or 0.0 when the value is None (same at lines 154-157)."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/pricing.py",
+      "line": 66,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "week bucket uses strftime('%Y-%W') which yields week 00 and splits a single ISO week across %Y buckets at year boundary.",
+      "why_it_matters": "NHL seasons span the year boundary; Dec 30 vs Jan 2 fall into different buckets, inflating/deflating scarcity artifactually.",
+      "suggested_fix": "Use dates.dt.isocalendar() to build an ISO year-week key so weeks are stable across the year boundary."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/scoring.py",
+      "line": 10,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "_game_leverage/_scarcity compare row['minutes_remaining'] <= 5 with no coercion; a string value raises TypeError inside apply.",
+      "why_it_matters": "Defaults only fire when the column is missing; a present-but-string column bypasses defaults and crashes calculate_hmvi.",
+      "suggested_fix": "Use _safe_num(row, 'minutes_remaining') or coerce the column with pd.to_numeric before df.apply."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/data_loader.py",
+      "line": 41,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "validate_windows accesses minutes_remaining/strength_state/faceoff_zone unguarded; a CSV missing them raises KeyError.",
+      "why_it_matters": "Contract is to return a warnings list, but partial CSVs make the validator itself throw instead of reporting them.",
+      "suggested_fix": "Wrap each check in 'if col in df.columns' or emit a warning for missing REQUIRED_COLUMNS up front."
+    },
+    {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/config.py",
+      "line": 5,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "TIER_THRESHOLDS uses integer ranges leaving gaps (25<score<26) that disagree with assign_tier's <26/<46 float logic.",
+      "why_it_matters": "External consumers of TIER_THRESHOLDS tier non-integer scores differently from assign_tier, causing silent drift.",
+      "suggested_fix": "Use half-open float ranges [0,26),[26,46)... or derive TIER_THRESHOLDS from assign_tier cutoffs so both agree."
+    }
+  ]
+}

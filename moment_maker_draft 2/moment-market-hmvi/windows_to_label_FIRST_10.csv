@@ -1,0 +1,7 @@
+window_id,game_id,game_date,team,opponent,period,minutes_remaining,score_state,strength_state,visibility_seconds,replay_occurred,brand_safety,camera_quality,notes,sponsor_value_delivered
+0,2023020808,2024-02-10,BOS,WSH,1,10.8,tied,4v5,,,,,,
+1,2023020808,2024-02-10,WSH,BOS,1,1.47,tied,5v4,,,,,,
+2,2023020808,2024-02-10,WSH,BOS,2,8.22,one_goal,5v5,,,,,,
+3,2023020808,2024-02-10,BOS,WSH,2,8.93,one_goal,5v5,,,,,,
+4,2023020808,2024-02-10,BOS,WSH,3,14.23,two_goal,5v5,,,,,,
+5,2023020808,2024-02-10,WSH,BOS,3,11.5,two_goal,5v5,,,,,,

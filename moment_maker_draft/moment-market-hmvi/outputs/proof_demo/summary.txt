@@ -1,0 +1,32 @@
+HMVI MODEL PROOF SUMMARY
+============================================================
+
+Data Source: data/raw/sample_windows.csv
+Total Windows: 1,000
+Mean HMVI Score: 44.4
+
+TIER DISTRIBUTION:
+  Standard: 46 (4.6%)
+  Elevated: 518 (51.8%)
+  Premium: 420 (42.0%)
+  Clutch: 6 (0.6%)
+  Iconic: 10 (1.0%)
+
+BACKTEST RESULTS:
+  Mode: in_sample
+  Overall HVE Rate: 32.7%
+  top_10_pct: 1.22× lift
+  top_20_pct: 1.24× lift
+  top_30_pct: 1.16× lift
+
+PREDICTION METRICS:
+  AUC: 0.603
+  Precision: 0.487
+  Recall: 0.388
+
+BASELINE COMPARISON:
+  HMVI AUC: 0.551
+  Random: 0.515
+  Period-only: 0.497
+
+Visualizations saved to: outputs/proof_demo/

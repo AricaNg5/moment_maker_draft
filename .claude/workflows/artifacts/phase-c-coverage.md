@@ -1,0 +1,5 @@
+## Coverage
+
+This review ran 21 sliced Phase A reviewers across the codebase: app/streamlit_app.py (8,657 lines, split into 10 overlapping slices), src/moment_market_model.py (2,716 lines, 7 slices), plus bundled passes over src/, scripts/, notebooks/, and docs. Backups under app/.archive/ were excluded from scope. Phase A surfaced 141 raw findings. Phase B clustered these into 41 clusters and adversarially verified each against a 61-line source window; 39 survived verification (34 CONFIRMED, 5 UNCERTAIN). Phase C then ranked the survivors by severity and synthesized this report.
+
+Not covered: no runtime testing was performed — the Streamlit app was not booted and no Playwright or end-to-end drivers were exercised. There was no data-schema audit against real NHL feeds, no pricing or model-design review (only implementation-level integrity of the existing math was checked), and no scale or performance profiling under load. UNCERTAIN survivors were narrowed during verification but were not always re-verified to a CONFIRMED verdict, so a small residual ambiguity remains on those items.

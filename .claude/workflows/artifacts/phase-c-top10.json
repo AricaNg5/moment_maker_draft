@@ -1,0 +1,318 @@
+[
+  {
+    "id": 25,
+    "bucket": "model",
+    "theme": "Scoring math errors, double-count, and mask corruption",
+    "severity": "high",
+    "representative": "int(sum) truncates fractional actuals; keep|isin ORs Series with numpy array corrupting mask; arctan2 forces goal-line to 90; recent_high_danger double-counted; FPR risk asymmetric.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "L2135-2146: when raw <=1, actual is fractional; k=int(actual[mask].sum()) truncates (e.g. 3.7->3), corrupting smoothing. L1286 vs L1290 shows asymmetric FPR (Premium +base*1.0, FPR only -base*0.15). L2012 arctan2 goal-line=90 is correct math, not a bug. L2257 uses numpy bool array from index.isin ORed with Series\u2014length-aligned, safe.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2145
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 2142
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 2257
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 2012
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1290
+      }
+    ],
+    "n_members": 5
+  },
+  {
+    "id": 1,
+    "bucket": "streamlit-a",
+    "theme": "XSS/HTML injection from uploaded CSV data rendered via unsafe_allow_html",
+    "severity": "high",
+    "representative": "Uploaded CSV values (team/opponent/game fields, source filename, validation warnings, shot_type/event_type) are interpolated directly into markdown with unsafe_allow_html=True, enabling HTML/JS injection.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "Line 4127-4131: matchup built from CSV team/opponent/game_id, embedded raw into HTML at 4149 and rendered via st.markdown(unsafe_allow_html=True) at 4176. Same pattern: src at 3871 (meta.source, filename), warnings text at 3903, shot_type/event_type at 4288-4291 flow into f-string HTML with no html.escape/bleach. XSS via crafted CSV values.",
+    "best_anchor": {
+      "file": "moment-market-hmvi/app/streamlit_app.py",
+      "line": 4149
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 4149
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 3903
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 3871
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 4288
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 11,
+    "bucket": "streamlit-b",
+    "theme": "HTML discarded, KeyError, and None-format crashes in render paths",
+    "severity": "high",
+    "representative": "_render_historical_game_timeline returns _render_historical_game_summary(game_df) discarding built HTML; AUC/lift branches format None with :.2f; tone dict raises KeyError on unknown labels.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "L4421: `return _render_historical_game_summary(game_df)` discards planned/actual/interp/legend built above. L4992/5004: outer guard is only `auc_val<0.60`; lift_val may be None (see L4965 branch) yet is formatted `{lift_val:.2f}`. L7491: dict `{\"High\",\"Medium\",\"Low\"}[conf_label]` has no default -> KeyError on other labels.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4421
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 4421
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 4992
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 5004
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 7491
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 12,
+    "bucket": "streamlit-b",
+    "theme": "Unsafe HTML interpolation of CSV/user fields via unsafe_allow_html (XSS)",
+    "severity": "high",
+    "representative": "Fields from mock_video_proof.csv, mock_sponsors.csv, and user-uploaded schedule CSV are interpolated into HTML rendered with unsafe_allow_html=True without escaping.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "Line 8439 interpolates r.get('detected_logo_text') from video CSV into an HTML card rendered via st.markdown(card, unsafe_allow_html=True) at 8455; sponsor_name and segment_description likewise unescaped. Line 8483 injects sponsors 'name' unescaped; 8155 injects each g from pkg['premium_games']; 8167 injects pkg['sponsor_paragraph']. No html.escape or bleach applied.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8439
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 8439
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 8155
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 8483
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 8167
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 13,
+    "bucket": "streamlit-b",
+    "theme": "Fragile identity/team matching: hash randomness, substring regex, hardcoded 'TOR'",
+    "severity": "high",
+    "representative": "abs(hash(str(seed_str))) is non-deterministic across processes (PYTHONHASHSEED); Toronto detection uses substring 'tor' regex and hard-coded 'TOR', mis-flagging or missing teams.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "L7197: abs(hash(str(seed_str))) % len \u2014 Python str hash is randomized per process (PYTHONHASHSEED), so mapping is non-deterministic across runs. L6062: str.contains('tor|maple leafs') is substring regex, matching any team containing 'tor'. L7420-21: str.upper() == 'TOR' requires exact 3-letter code, missing 'Toronto' full names. The two Toronto rules are inconsistent.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7197
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 7197
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 6062
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 7420
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 7421
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 18,
+    "bucket": "model",
+    "theme": "Leakage: in-sample predictions/calibration used as if OOF",
+    "severity": "high",
+    "representative": "Bootstrap CIs, isotonic calibrator, fallback bin calibration, and holdout-mode train predictions are all in-sample, yielding narrow intervals and label-leaking calibrated probabilities.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "L979: preds[b]=m.predict(X) after bootstrap fit -> narrow CIs. L1844: p_train=_fit_predict(X[~mask],y[~mask],X[~mask]) in-sample. L1851-6: iso.fit(p_train,y[~mask]) then transforms same p_train. L1681-6 fallback bin cal uses same-row y (label leak). L902 regressor: _fit_predict(X[~mask],y[~mask],X[~mask]).",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1844
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 979
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1844
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1681
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 902
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 20,
+    "bucket": "model",
+    "theme": "Divergent definitions of the same concept (late, observed value, FPR, weights)",
+    "severity": "high",
+    "representative": "'Late' flag, observed-value target, FPR hard-constraint, and calibrated blend weights each have two divergent definitions in this file so gates and reconcile use inconsistent semantics.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "3/4 sub-claims verified. L1476 late_period uses AND (&) vs L1505 late_flag uses OR (|). L566 docstring says \"FPR<=15% hard constraint\" but L587/589 code uses fpr<=0.18. L2074 docstring \"0.40/0.25/0.20/0.15\" vs L2084 weights={cal:0.70,hu:0.15,pr:0.10,sb:0.05}. Sub-claim on observed_seconds (L1077) has only one definition.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2084
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1505
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1077
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 566
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 2074
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 22,
+    "bucket": "model",
+    "theme": "Silent exception swallowing and truthiness/dtype coercion pitfalls",
+    "severity": "high",
+    "representative": "Six bare `except Exception: pass` blocks hide HMVI/pricing failures; holdout_mask coercion and max()-truthiness checks silently change behavior on NaN/all-NaN/object inputs.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "Lines 718-742: 8 bare `try:...except Exception: pass` around HMVI, pricing, tier-A, rolling, calibrated_probabilities, predictive/sponsor layers, ensemble \u2014 failures silently swallowed. Line 1840 `Series(holdout_mask).astype(bool)` coerces NaN\u2192True; guards check length/sum only. Line 2136 `if raw.dropna().max() and ...>1` uses max-truthiness on possibly all-NaN.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 718
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 718
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 1840
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 2136
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+        "line": 39
+      }
+    ],
+    "n_members": 4
+  },
+  {
+    "id": 31,
+    "bucket": "scripts",
+    "theme": "Unsafe HTML handling and invalid model id in Claude-driven HTML generator",
+    "severity": "high",
+    "representative": "generate_html_with_claude.py saves Claude-produced HTML and opens it in the browser without sanitization, and targets a nonexistent model id 'claude-sonnet-4-6' that will 404 at call time.",
+    "verdict": "CONFIRMED",
+    "verifier_reason": "save_html (L20-21) writes raw html_content to disk with no sanitization; open_in_browser (L33) launches it via webbrowser.open(\"file://...\"); L84-86 chains these on model output. Model at L45 is hardcoded \"claude-sonnet-4-6\", not a real Anthropic id (e.g., claude-sonnet-4-5); no fallback exists, so the stream call will 404.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 45
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+        "line": 84
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+        "line": 45
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+        "line": 13
+      }
+    ],
+    "n_members": 3
+  },
+  {
+    "id": 2,
+    "bucket": "streamlit-a",
+    "theme": "Model leakage / phantom calibration in retraining and delta reporting",
+    "severity": "high",
+    "representative": "Event layer is retrained on `scored` which already carries p_event_calibrated/event_prediction_score, and delta uses `rules_auc or 0` producing a phantom green delta equal to the trained AUC when rules AUC is missing.",
+    "verdict": "UNCERTAIN",
+    "verifier_reason": "Retrain-leakage half refuted: _event_feature_frame uses a fixed whitelist and drops OUTCOME/FORBIDDEN cols \u2014 never ingests p_event_calibrated/event_prediction_score. Phantom-delta half confirmed at 3166: delta = event_auc - (rules_auc or 0); when rules_auc is None, delta==event_auc, painted green. Delta at 3060 is isinstance-guarded.",
+    "best_anchor": {
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3166
+    },
+    "file_anchors": [
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 3046
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 3166
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 2907
+      },
+      {
+        "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+        "line": 2911
+      }
+    ],
+    "n_members": 5
+  }
+]

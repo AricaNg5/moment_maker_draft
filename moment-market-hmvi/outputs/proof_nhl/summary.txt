@@ -1,0 +1,22 @@
+HMVI MODEL PROOF SUMMARY
+============================================================
+
+Data Source: data/validation/nhl_api_data.csv
+Total Windows: 607
+Mean HMVI Score: 33.9
+
+TIER DISTRIBUTION:
+  Elevated: 607 (100.0%)
+
+BACKTEST RESULTS:
+  Mode: in_sample
+  top_10_pct: 0.00× lift
+  top_20_pct: 0.00× lift
+  top_30_pct: 0.00× lift
+
+BASELINE COMPARISON:
+  HMVI AUC: nan
+  Random: nan
+  Period-only: nan
+
+Visualizations saved to: outputs/proof_nhl/

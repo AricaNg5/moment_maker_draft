@@ -1,0 +1,4 @@
+[114] MED data_model_integrity | notebooks/01_hmvi_scoring.ipynb:2 | cell-7 casts high_value_event_next_30_sec and goal_next_30_sec directly to int without null handling; any NaN will raise IntCastingNaNError and abort the notebook.
+[115] MED data_model_integrity | notebooks/02_backtest.ipynb:6 | cell-6 divides revenue_top_20 by total_revenue_all with no zero-guard; if final_price is all zero/empty (e.g. after upstream schema change) the notebook raises ZeroDivisionError.
+[116] LOW data_model_integrity | notebooks/02_backtest.ipynb:4 | cell-4 assumes every entry in results['segments'] carries both hve_lift_vs_avg and goal_lift_vs_avg keys; a segment missing either key (e.g. undefined baseline) will KeyError.
+[117] LOW data_model_integrity | notebooks/02_backtest.ipynb:6 | int(len(df) * 0.2) truncates toward zero, so datasets with <5 rows yield top_20_df with 0 rows and a misleading '0.0% of total revenue' result rather than an error.

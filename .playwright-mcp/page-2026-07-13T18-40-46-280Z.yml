@@ -1,0 +1,188 @@
+- generic [ref=f18e2]:
+  - generic [ref=f18e11]:
+    - generic [ref=f18e12]: Moment MarketPilot
+    - generic [ref=f18e16]: Data Source
+    - generic [ref=f18e23]:
+      - generic [ref=f18e24]:
+        - generic [ref=f18e25]: Sample Data
+        - combobox "Selected Sample Data. Source" [ref=f18e27]
+      - img "open" [ref=f18e29] [cursor=pointer]
+    - generic [ref=f18e31]: Pricing
+    - generic [ref=f18e37]:
+      - spinbutton "Base slot price ($)" [ref=f18e40]: "10000"
+      - generic [ref=f18e41]:
+        - button [ref=f18e42] [cursor=pointer]
+        - button [ref=f18e45] [cursor=pointer]
+    - generic [ref=f18e51]:
+      - generic [ref=f18e52]:
+        - generic [ref=f18e53]: Balanced
+        - combobox "Selected Balanced. Scenario" [ref=f18e55]
+      - img "open" [ref=f18e57] [cursor=pointer]
+    - generic [ref=f18e59]: Filters
+    - generic [ref=f18e67]:
+      - generic [ref=f18e68]:
+        - combobox "Tiers" [ref=f18e70]
+        - generic [ref=f18e71]: All tiers
+      - img "open" [ref=f18e73] [cursor=pointer]
+    - generic [ref=f18e79]:
+      - generic [ref=f18e80]:
+        - combobox "Periods" [ref=f18e82]
+        - generic [ref=f18e83]: All periods
+      - img "open" [ref=f18e85] [cursor=pointer]
+    - group [ref=f18e89]:
+      - generic "keyboard_arrow_right Advanced filters" [ref=f18e90] [cursor=pointer]:
+        - generic [ref=f18e91]:
+          - generic [ref=f18e92]: keyboard_arrow_right
+          - paragraph [ref=f18e96]: Advanced filters
+    - button [ref=f18e99] [cursor=pointer]:
+      - paragraph [ref=f18e101]: Reset filters
+  - generic [ref=f18e3]:
+    - banner [ref=f18e104]:
+      - generic [ref=f18e107]:
+        - button "Deploy" [ref=f18e109] [cursor=pointer]
+        - button [ref=f18e113] [cursor=pointer]
+    - generic [ref=f18e117]:
+      - generic [ref=f18e121]:
+        - generic [ref=f18e122]:
+          - generic [ref=f18e123]: Predictive Pricing Engine
+          - generic [ref=f18e125]: Moment Market
+          - generic [ref=f18e126]: Predicts the value of hockey ad windows before the moment happens, and prices inventory on expected sponsor value.
+        - generic [ref=f18e127]:
+          - generic [ref=f18e128]: Source · Sample Data
+          - generic [ref=f18e129]: Rows · 1,000
+          - generic [ref=f18e130]: Scenario · Balanced
+          - generic [ref=f18e131]: Base · $10,000
+      - generic [ref=f18e133]:
+        - tablist [ref=f18e135]:
+          - tab [selected] [ref=f18e136] [cursor=pointer]:
+            - paragraph [ref=f18e138]: Overview
+          - tab [ref=f18e139] [cursor=pointer]:
+            - paragraph [ref=f18e141]: Moments
+          - tab [ref=f18e142] [cursor=pointer]:
+            - paragraph [ref=f18e144]: Sponsors
+          - tab [ref=f18e145] [cursor=pointer]:
+            - paragraph [ref=f18e147]: Deal Builder
+          - tab [ref=f18e148] [cursor=pointer]:
+            - paragraph [ref=f18e150]: Model
+        - tabpanel "Overview" [ref=f18e153]:
+          - generic [ref=f18e154]:
+            - generic [ref=f18e156]:
+              - generic [ref=f18e162]:
+                - generic [ref=f18e163]: Revenue Opportunity
+                - generic [ref=f18e164]: $24.85M
+                - generic [ref=f18e165]: Predicted Revenue Lift +249% vs flat baseline
+              - generic [ref=f18e171]:
+                - generic [ref=f18e172]: Predicted Sellable Inventory
+                - generic [ref=f18e173]: "432"
+                - generic [ref=f18e174]: 43% of windows
+              - generic [ref=f18e180]:
+                - generic [ref=f18e181]: Predicted Premium Windows
+                - generic [ref=f18e182]: "416"
+                - generic [ref=f18e183]: 16 in reserve tier
+              - generic [ref=f18e189]:
+                - generic [ref=f18e190]: Price Confidence
+                - generic [ref=f18e191]: "44"
+                - generic [ref=f18e192]: avg model signal, 0-100
+            - generic [ref=f18e198]:
+              - generic [ref=f18e200]:
+                - generic [ref=f18e204]:
+                  - generic [ref=f18e205]:
+                    - generic [ref=f18e206]: Revenue Bridge
+                    - generic [ref=f18e207]: Total $34.85M
+                  - generic [ref=f18e208]:
+                    - 'generic "Flat baseline: $10.00M (29%)" [ref=f18e209]'
+                    - 'generic "Standard/Elevated: $4.39M (13%)" [ref=f18e210]'
+                    - 'generic "Premium: $14.36M (41%)" [ref=f18e211]'
+                    - 'generic "Clutch: $642.4K (2%)" [ref=f18e212]'
+                    - 'generic "Iconic/Historic: $5.45M (16%)" [ref=f18e213]'
+                  - generic [ref=f18e214]:
+                    - generic [ref=f18e217]:
+                      - generic [ref=f18e218]: Flat baseline
+                      - generic [ref=f18e219]: $10.00M · 29%
+                    - generic [ref=f18e222]:
+                      - generic [ref=f18e223]: Standard/Elevated
+                      - generic [ref=f18e224]: $4.39M · 13%
+                    - generic [ref=f18e227]:
+                      - generic [ref=f18e228]: Premium
+                      - generic [ref=f18e229]: $14.36M · 41%
+                    - generic [ref=f18e232]:
+                      - generic [ref=f18e233]: Clutch
+                      - generic [ref=f18e234]: $642.4K · 2%
+                    - generic [ref=f18e237]:
+                      - generic [ref=f18e238]: Iconic/Historic
+                      - generic [ref=f18e239]: $5.45M · 16%
+                - generic [ref=f18e246]:
+                  - generic [ref=f18e247]:
+                    - heading "Top Priced Moments" [level=4] [ref=f18e249]
+                    - generic [ref=f18e251]: Top 10 of 1,000 · Click a row to see the situational signals behind its score
+                  - generic [ref=f18e252]:
+                    - generic [ref=f18e253]: Rank
+                    - generic [ref=f18e254]: Moment
+                    - generic [ref=f18e255]: Tier
+                    - generic [ref=f18e256]: Price
+                    - generic [ref=f18e257]: Incremental
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph
+                - button [ref=f18e263] [cursor=pointer]:
+                  - paragraph [ref=f18e265]: 01 TOR vs FLA · POT · 2' · Tied · Historic $562.5K · +$552.5K
+                - button [ref=f18e271] [cursor=pointer]:
+                  - paragraph [ref=f18e273]: 02 TOR vs FLA · POT · 2' · Tied · Historic $562.5K · +$552.5K
+                - button [ref=f18e279] [cursor=pointer]:
+                  - paragraph [ref=f18e281]: 03 TOR vs FLA · POT · 0' · Tied · Historic $562.5K · +$552.5K
+                - button [ref=f18e287] [cursor=pointer]:
+                  - paragraph [ref=f18e289]: 04 TOR vs FLA · POT · 0' · Tied · Historic $562.5K · +$552.5K
+                - button [ref=f18e295] [cursor=pointer]:
+                  - paragraph [ref=f18e297]: 05 TOR vs FLA · P3 · 1' · Tied · Historic $548.4K · +$538.4K
+                - button [ref=f18e303] [cursor=pointer]:
+                  - paragraph [ref=f18e305]: 06 TOR vs FLA · P3 · 1' · Tied · Historic $548.4K · +$538.4K
+                - button [ref=f18e311] [cursor=pointer]:
+                  - paragraph [ref=f18e313]: 07 TOR vs DET · POT · 3' · Tied · Iconic $263.2K · +$253.2K
+                - button [ref=f18e319] [cursor=pointer]:
+                  - paragraph [ref=f18e321]: 08 TOR vs EDM · POT · 1' · Tied · Iconic $263.2K · +$253.2K
+                - button [ref=f18e327] [cursor=pointer]:
+                  - paragraph [ref=f18e329]: 09 TOR vs DET · POT · 3' · Tied · Iconic $263.2K · +$253.2K
+                - button [ref=f18e335] [cursor=pointer]:
+                  - paragraph [ref=f18e337]: 10 TOR vs EDM · POT · 1' · Tied · Iconic $263.2K · +$253.2K
+                - generic:
+                  - generic:
+                    - generic:
+                      - paragraph
+              - generic [ref=f18e339]:
+                - generic [ref=f18e343]:
+                  - generic [ref=f18e344]: Inventory Mix
+                  - generic [ref=f18e351]:
+                    - generic [ref=f18e352]: Iconic/Historic
+                    - generic [ref=f18e355]: 16 · 2%
+                  - generic [ref=f18e356]:
+                    - generic [ref=f18e357]: Clutch
+                    - generic [ref=f18e360]: 6 · 1%
+                  - generic [ref=f18e361]:
+                    - generic [ref=f18e362]: Premium
+                    - generic [ref=f18e365]: 410 · 41%
+                  - generic [ref=f18e366]:
+                    - generic [ref=f18e367]: Elevated
+                    - generic [ref=f18e370]: 456 · 46%
+                  - generic [ref=f18e371]:
+                    - generic [ref=f18e372]: Standard
+                    - generic [ref=f18e375]: 112 · 11%
+                - generic [ref=f18e382]:
+                  - generic [ref=f18e383]: Package Capacity
+                  - generic [ref=f18e384]:
+                    - generic [ref=f18e385]: "8"
+                    - generic [ref=f18e386]: full packages buildable
+                  - generic [ref=f18e388]:
+                    - generic [ref=f18e389]: Package Eligible
+                    - generic [ref=f18e390]: 866 · 43 pkgs
+                  - generic [ref=f18e392]:
+                    - generic [ref=f18e393]: Premium
+                    - generic [ref=f18e394]: 416 · 52 pkgs
+                  - generic [ref=f18e396]:
+                    - generic [ref=f18e397]: Reserve
+                    - generic [ref=f18e398]: 16 · 8 pkgs
+                - generic [ref=f18e405]:
+                  - generic [ref=f18e406]: Alerts
+                  - generic [ref=f18e407]:
+                    - generic [ref=f18e408]: All checks passing
+                    - generic [ref=f18e409]: Inventory and pricing look healthy

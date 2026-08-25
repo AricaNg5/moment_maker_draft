@@ -1,0 +1,8 @@
+moment_id,sponsor_id,video_asset_id,source_type,sponsor_visible,visible_seconds,replay_visible,detected_logo_text,moment_type,crowd_intensity,brand_safety_risk,video_confidence,make_good_required,segment_start,segment_end,segment_description
+G001-P2-M15,SP001,VA-0001,broadcast_replay,True,8.2,True,Scotiabank rinkboard,goal_replay,high,low,0.92,False,00:14:22,00:14:31,Rinkboard logo held on replay wide shot during goal celebration
+G005-P2-M11,SP002,VA-0002,live_broadcast,True,3.4,False,Bell dasherboard,live_play,medium,low,0.78,False,00:22:05,00:22:09,Dasherboard visible during offensive-zone possession no replay
+G010-P1-M13,SP003,VA-0003,broadcast_replay,False,0.0,False,none detected,no_event,low,low,0.65,True,00:07:44,00:07:50,High HMVI window but sponsor asset not in frame during coverage
+G009-P1-M0,SP004,VA-0004,broadcast_replay,True,11.6,True,BetMGM ice logo,celebration_replay,high,medium,0.88,False,00:00:41,00:00:55,Ice logo visible during OT celebration multiple replay angles
+G001-P1-M16,SP005,VA-0005,none,False,0.0,False,none detected,no_event,low,low,0.55,False,,,No qualifying event in window no make-good triggered
+G004-P1-M0,SP006,VA-0006,live_broadcast,True,1.2,False,Tim Hortons jersey patch,live_play,medium,low,0.42,True,00:19:12,00:19:14,Brief partial visibility below visibility threshold make-good queued
+G007-P2-M14,SP007,VA-0007,broadcast_replay,True,6.8,True,Molson glass,fight_altercation,high,high,0.81,False,00:11:03,00:11:11,Sponsor visible during scrum brand safety review flagged

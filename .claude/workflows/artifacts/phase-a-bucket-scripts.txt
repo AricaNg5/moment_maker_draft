@@ -1,0 +1,8 @@
+[106] MED security_hygiene | scripts/generate_html_with_claude.py:13 | Anthropic() is initialized with api_key=os.environ.get('ANTHROPIC_API_KEY') which returns None silently if unset, deferring a confusing auth error.
+[107] HIGH security_hygiene | scripts/generate_html_with_claude.py:84 | save_html writes model-generated HTML to a file then opens it in the user's browser without any sanitization, executing arbitrary HTML/JS from Claude output locally.
+[108] LOW security_hygiene | scripts/generate_html_with_claude.py:20 | save_html writes files without specifying encoding, relying on platform default which can corrupt non-ASCII HTML on Windows.
+[109] MED correctness | scripts/generate_html_with_claude.py:45 | Model id 'claude-sonnet-4-6' does not correspond to any published Anthropic model name and will 404 at call time.
+[110] LOW security_hygiene | scripts/build_nhl_pbp_windows.py:64 | HTTP requests use a spoofed 'Mozilla/5.0 (moment-market-pbp-builder)' User-Agent instead of an honest identifier for the NHL API.
+[111] LOW security_hygiene | scripts/build_nhl_pbp_windows.py:297 | Relative --out paths are resolved against the repo root (parent.parent of the script) with no sandboxing, so '../../../etc/foo.csv' would escape the repo.
+[112] LOW security_hygiene | scripts/build_nhl_schedule.py:55 | Schedule fetch retries swallow all requests.RequestException without logging, so transient TLS/DNS/proxy issues are invisible.
+[113] LOW security_hygiene | scripts/generate_mock_data.py:347 | Mock CSVs are opened without encoding='utf-8', so sponsor names/contexts containing non-ASCII characters could be written using platform-default encoding.

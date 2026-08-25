@@ -1,0 +1,268 @@
+{
+  "findings": [
+    {
+      "idx": 108,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 20,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "save_html writes files without specifying encoding, relying on platform default which can corrupt non-ASCII HTML on Windows."
+    },
+    {
+      "idx": 109,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 45,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Model id 'claude-sonnet-4-6' does not correspond to any published Anthropic model name and will 404 at call time."
+    },
+    {
+      "idx": 110,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_pbp_windows.py",
+      "line": 64,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "HTTP requests use a spoofed 'Mozilla/5.0 (moment-market-pbp-builder)' User-Agent instead of an honest identifier for the NHL API."
+    },
+    {
+      "idx": 111,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_pbp_windows.py",
+      "line": 297,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Relative --out paths are resolved against the repo root (parent.parent of the script) with no sandboxing, so '../../../etc/foo.csv' would escape the repo."
+    },
+    {
+      "idx": 112,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/build_nhl_schedule.py",
+      "line": 55,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Schedule fetch retries swallow all requests.RequestException without logging, so transient TLS/DNS/proxy issues are invisible."
+    },
+    {
+      "idx": 113,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_mock_data.py",
+      "line": 347,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "Mock CSVs are opened without encoding='utf-8', so sponsor names/contexts containing non-ASCII characters could be written using platform-default encoding."
+    },
+    {
+      "idx": 114,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/01_hmvi_scoring.ipynb",
+      "line": 2,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "cell-7 casts high_value_event_next_30_sec and goal_next_30_sec directly to int without null handling; any NaN will raise IntCastingNaNError and abort the notebook."
+    },
+    {
+      "idx": 115,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 6,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "cell-6 divides revenue_top_20 by total_revenue_all with no zero-guard; if final_price is all zero/empty (e.g. after upstream schema change) the notebook raises ZeroDivisionError."
+    },
+    {
+      "idx": 116,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 4,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "cell-4 assumes every entry in results['segments'] carries both hve_lift_vs_avg and goal_lift_vs_avg keys; a segment missing either key (e.g. undefined baseline) will KeyError."
+    },
+    {
+      "idx": 117,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/notebooks/02_backtest.ipynb",
+      "line": 6,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "int(len(df) * 0.2) truncates toward zero, so datasets with <5 rows yield top_20_df with 0 rows and a misleading '0.0% of total revenue' result rather than an error."
+    },
+    {
+      "idx": 118,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 68,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Pricing tier HMVI ranges use integer-only boundaries (0-25, 26-45, 46-65...) leaving gaps for fractional scores like 25.4 or 45.7."
+    },
+    {
+      "idx": 119,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 46,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Design system defines a 7th tier color --tier-upside 'Opportunistic Upside' that does not appear in README's pricing tier table."
+    },
+    {
+      "idx": 120,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 11,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "README highlights a 'sponsor credit bank simulator' feature that is not reflected anywhere in DESIGN_SYSTEM.md's four-tab IA (Overview/Explorer/Portfolio/Validation)."
+    },
+    {
+      "idx": 121,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 13,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Typography specifies non-standard font-weights (450, 650) for Plus Jakarta Sans, which only renders correctly with a variable font build."
+    },
+    {
+      "idx": 122,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 41,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Project Structure lists a top-level notebooks/ directory but README gives no hint of its contents or purpose beyond 'Jupyter exploration'."
+    },
+    {
+      "idx": 123,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/requirements.txt",
+      "line": 1,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Dependencies use only lower bounds (pandas>=2.0.0, numpy>=1.24.0, ...) with no upper caps or pinned versions."
+    },
+    {
+      "idx": 124,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/README.md",
+      "line": 27,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "The 'Running Scoring Directly' snippet imports from `src.scoring` / `src.data_loader` but README never tells the user to run from repo root or set PYTHONPATH."
+    },
+    {
+      "idx": 125,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/DESIGN_SYSTEM.md",
+      "line": 83,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Empty-state copy is defined only as a single generic string; no guidance for distinct empties (no-uploads, no-permission, back-test not-yet-run)."
+    },
+    {
+      "idx": 126,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 39,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "OT-overtime mismatch check uses `!= True`; strings like 'True'/'1' or NaN are treated as mismatched even though safe_bool would accept them."
+    },
+    {
+      "idx": 127,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 322,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Excluded-context check uses substring `e in ctx`; short tokens (e.g. 'ot','pk') falsely match inside unrelated words like 'shot' or 'pick', triggering -20."
+    },
+    {
+      "idx": 128,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 349,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "brand_safety else branch awards +10 whenever bs_req is anything other than 'strict'/'standard' (e.g. 'relaxed'), even when risk=='high'."
+    },
+    {
+      "idx": 129,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 331,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Partial-credit threshold `vis >= vis_req - 15` (and replay line 341) can be satisfied at vis=0 when vis_req<=15, giving free points."
+    },
+    {
+      "idx": 130,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 142,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`recent_high_danger_chances_for` contributes to both scoring_probability (line 120) and momentum (line 142); same signal double-counted in the total."
+    },
+    {
+      "idx": 131,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3166,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "Delta uses `rules_auc or 0` so missing rules AUC yields a phantom green \u0394 equal to the trained AUC."
+    },
+    {
+      "idx": 132,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3046,
+      "category": "leakage",
+      "severity": "high",
+      "claim": "Retrains event layer on `scored`, which already carries p_event_calibrated / event_prediction_score / p_event_model columns."
+    },
+    {
+      "idx": 133,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2907,
+      "category": "calibration-integrity",
+      "severity": "med",
+      "claim": "Fail-safe overwrites `p_event_calibrated` with raw `hmvi_score/100`, a rules ranking, not a calibrated probability."
+    },
+    {
+      "idx": 134,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2952,
+      "category": "data-integrity",
+      "severity": "med",
+      "claim": "`leak` flag equates mere presence of the outcome column with 'Outcome held out'."
+    },
+    {
+      "idx": 135,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2911,
+      "category": "data-integrity",
+      "severity": "med",
+      "claim": "`leakage_status(df)` runs on the original df, not the transformed `d` used for training."
+    },
+    {
+      "idx": 136,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/backtest.py",
+      "line": 143,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "backtest_to_dataframe formats overall rates with :.1% even when they are None, raising TypeError."
+    },
+    {
+      "idx": 137,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/pricing.py",
+      "line": 66,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "week bucket uses strftime('%Y-%W') which yields week 00 and splits a single ISO week across %Y buckets at year boundary."
+    },
+    {
+      "idx": 138,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/scoring.py",
+      "line": 10,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "_game_leverage/_scarcity compare row['minutes_remaining'] <= 5 with no coercion; a string value raises TypeError inside apply."
+    },
+    {
+      "idx": 139,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/data_loader.py",
+      "line": 41,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "validate_windows accesses minutes_remaining/strength_state/faceoff_zone unguarded; a CSV missing them raises KeyError."
+    },
+    {
+      "idx": 140,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/config.py",
+      "line": 5,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "TIER_THRESHOLDS uses integer ranges leaving gaps (25<score<26) that disagree with assign_tier's <26/<46 float logic."
+    }
+  ]
+}

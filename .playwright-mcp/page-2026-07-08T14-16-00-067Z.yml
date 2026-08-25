@@ -1,0 +1,122 @@
+- generic:
+  - generic [ref=f1e2]:
+    - generic [ref=f1e11]:
+      - heading "Controls" [level=2] [ref=f1e15]
+      - generic [ref=f1e17]:
+        - paragraph [ref=f1e20]: Base Slot Price ($)
+        - generic [ref=f1e21]:
+          - spinbutton "Base Slot Price ($)" [ref=f1e24]: "10000"
+          - generic [ref=f1e25]:
+            - button [ref=f1e26] [cursor=pointer]:
+              - img [ref=f1e27]
+            - button [ref=f1e29] [cursor=pointer]:
+              - img [ref=f1e30]
+    - generic [ref=f1e3]:
+      - banner [ref=f1e34]:
+        - generic [ref=f1e37]:
+          - button "Deploy" [ref=f1e39] [cursor=pointer]:
+            - generic [ref=f1e41]: Deploy
+          - button [ref=f1e43] [cursor=pointer]:
+            - img [ref=f1e44]
+      - generic [ref=f1e47]:
+        - heading "🏒 Moment Market — HMVI" [level=1] [ref=f1e52]: 🏒 Moment Market — HMVI
+        - paragraph [ref=f1e57]:
+          - strong [ref=f1e58]: Dynamic pricing engine for hockey advertising inventory
+          - text: "| Prototype v1.0"
+        - generic [ref=f1e60]:
+          - generic [ref=f1e65]:
+            - paragraph [ref=f1e69]: Total Windows
+            - generic [ref=f1e71]: "35"
+          - generic [ref=f1e76]:
+            - paragraph [ref=f1e80]: Avg HMVI Score
+            - generic [ref=f1e82]: 57.4 / 100
+          - generic [ref=f1e87]:
+            - paragraph [ref=f1e91]: Avg Slot Price
+            - generic [ref=f1e93]: $91,842
+          - generic [ref=f1e98]:
+            - paragraph [ref=f1e102]: Peak HMVI
+            - generic [ref=f1e104]: "96.8"
+        - generic [ref=f1e106]:
+          - tablist [ref=f1e108]:
+            - tab "📊 Scoring & Tiers" [ref=f1e109] [cursor=pointer]:
+              - paragraph [ref=f1e111]: 📊 Scoring & Tiers
+            - tab "💰 Pricing Simulator" [active] [selected] [ref=f1e112] [cursor=pointer]:
+              - paragraph [ref=f1e114]: 💰 Pricing Simulator
+            - tab "🧪 Back-test" [ref=f1e115] [cursor=pointer]:
+              - paragraph [ref=f1e117]: 🧪 Back-test
+            - tab "🏦 Credit Bank" [ref=f1e118] [cursor=pointer]:
+              - paragraph [ref=f1e120]: 🏦 Credit Bank
+          - tabpanel "💰 Pricing Simulator" [ref=f1e365]:
+            - generic [ref=f1e366]:
+              - heading "Adjust parameters to simulate pricing" [level=3] [ref=f1e371]: Adjust parameters to simulate pricing
+              - generic [ref=f1e374]:
+                - generic [ref=f1e376]:
+                  - generic [ref=f1e378]:
+                    - paragraph [ref=f1e381]: Tier
+                    - generic [ref=f1e383]:
+                      - generic [ref=f1e384]:
+                        - generic [ref=f1e385]: Clutch
+                        - combobox "Selected Clutch. Tier" [ref=f1e387]
+                      - img "open" [ref=f1e389] [cursor=pointer]
+                  - generic [ref=f1e393] [cursor=pointer]:
+                    - checkbox "Playoff Game" [checked]
+                    - paragraph [ref=f1e398]: Playoff Game
+                  - generic [ref=f1e401] [cursor=pointer]:
+                    - checkbox "Elimination Game"
+                    - paragraph [ref=f1e406]: Elimination Game
+                - generic [ref=f1e408]:
+                  - generic [ref=f1e411] [cursor=pointer]:
+                    - checkbox "Overtime"
+                    - paragraph [ref=f1e416]: Overtime
+                  - generic [ref=f1e419] [cursor=pointer]:
+                    - checkbox "Milestone Chance"
+                    - paragraph [ref=f1e424]: Milestone Chance
+                  - generic [ref=f1e427]:
+                    - paragraph [ref=f1e430]: Visibility Score
+                    - generic [ref=f1e431]:
+                      - slider "Visibility Score" [ref=f1e434]:
+                        - generic: "75"
+                      - generic:
+                        - generic: "0"
+                        - generic: "100"
+                - generic [ref=f1e436]:
+                  - generic [ref=f1e438]:
+                    - paragraph [ref=f1e441]: Demand Level
+                    - generic [ref=f1e443]:
+                      - generic [ref=f1e444]:
+                        - generic [ref=f1e445]: medium
+                        - combobox "Selected medium. Demand Level" [ref=f1e447]
+                      - img "open" [ref=f1e449] [cursor=pointer]
+                  - generic [ref=f1e452]:
+                    - paragraph [ref=f1e455]: Base Price ($)
+                    - generic [ref=f1e456]:
+                      - spinbutton "Base Price ($)" [ref=f1e459]: "10000"
+                      - generic [ref=f1e460]:
+                        - button [ref=f1e461] [cursor=pointer]:
+                          - img [ref=f1e462]
+                        - button [ref=f1e464] [cursor=pointer]:
+                          - img [ref=f1e465]
+              - separator [ref=f1e470]
+              - generic [ref=f1e472]:
+                - generic [ref=f1e477]:
+                  - paragraph [ref=f1e481]: Tier Mult
+                  - generic [ref=f1e483]: 4.0×
+                - generic [ref=f1e488]:
+                  - paragraph [ref=f1e492]: Context Premium
+                  - generic [ref=f1e494]: 1.25×
+                - generic [ref=f1e499]:
+                  - paragraph [ref=f1e503]: Visibility Adj
+                  - generic [ref=f1e505]: 1.25×
+                - generic [ref=f1e510]:
+                  - paragraph [ref=f1e514]: Demand Adj
+                  - generic [ref=f1e516]: 1.2×
+                - generic [ref=f1e521]:
+                  - paragraph [ref=f1e525]: Final Price
+                  - generic [ref=f1e527]: $75,000
+              - separator [ref=f1e531]
+              - paragraph [ref=f1e535]:
+                - strong [ref=f1e536]: "Formula:"
+                - code [ref=f1e537]: Base × Tier × Context × Visibility × Demand
+        - separator [ref=f1e358]
+        - paragraph [ref=f1e362]: Moment Market / HMVI Prototype v1.0 — Sports advertising inventory optimization
+  - img [ref=f1e363]

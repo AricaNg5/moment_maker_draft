@@ -1,0 +1,21 @@
+sponsor_id,sponsor_name,category,annual_budget,moment_credit_bank,target_tiers,preferred_contexts,excluded_contexts,risk_tolerance,visibility_requirement,replay_requirement,brand_safety_requirement,demand_level,used_credits,remaining_credits,rollover_eligible,make_good_protection
+SP001,Scotiabank,Banking,2500000,400000,"Premium,Clutch,Iconic","National TV,Close Game,High Visibility","Fighting,Controversial",low,80,70,strict,high,125000,275000,True,True
+SP002,Bell Canada,Telecom,2000000,350000,"Premium,Clutch,Iconic,Historic","National TV,Playoff,Rivalry,Star Player",None,medium,60,50,standard,high,95000,255000,True,True
+SP003,Toyota Canada,Automotive,1800000,300000,"Premium,Clutch,Iconic","National TV,High Visibility,Replay",Fighting,low,75,65,strict,medium,80000,220000,True,True
+SP004,BetMGM,Sportsbook,1200000,250000,"Clutch,Iconic,Historic","OT,Rivalry,Close Game,Power Play,High Volatility",None,high,50,40,relaxed,high,110000,140000,False,False
+SP005,FanDuel,Sportsbook,1000000,200000,"Clutch,Iconic","OT,Close Game,Elimination,Late Period",None,high,45,35,relaxed,high,85000,115000,False,False
+SP006,Tim Hortons,QSR,1500000,250000,"Elevated,Premium,Clutch","Broad Reach,Family Friendly,High Visibility","Fighting,Controversial",low,65,45,strict,medium,70000,180000,True,True
+SP007,Molson Canadian,Beverage,1600000,300000,"Premium,Clutch,Iconic","Rivalry,Saturday Night,National TV,Celebration",None,medium,55,50,standard,high,130000,170000,True,False
+SP008,Nike,Apparel,1400000,275000,"Iconic,Historic","Star Player,Milestone,Record Chase,Social Velocity,Hat Trick",None,medium,60,60,standard,high,50000,225000,True,True
+SP009,Adidas,Apparel,1100000,200000,"Premium,Clutch,Iconic","Star Player,Top Line,Milestone,Replay",Fighting,medium,65,55,standard,medium,60000,140000,True,True
+SP010,TD Bank,Banking,2200000,375000,"Premium,Clutch","National TV,High Visibility,Close Game","Fighting,Controversial",low,80,65,strict,medium,100000,275000,True,True
+SP011,Rogers,Telecom,1900000,325000,"Premium,Clutch,Iconic","National TV,Playoff,Saturday Night",None,medium,60,50,standard,high,90000,235000,True,True
+SP012,Air Canada,Airline,1300000,225000,"Premium,Clutch,Iconic","National TV,Playoff,High Visibility",Controversial,low,75,60,strict,medium,55000,170000,True,True
+SP013,Samsung,Technology,1000000,200000,"Premium,Clutch,Iconic","Replay,Highlight,Star Player,National TV",None,medium,60,70,standard,high,45000,155000,True,True
+SP014,Canadian Tire,Retail,900000,175000,"Elevated,Premium","Broad Reach,Saturday Night,Family Friendly",Fighting,low,60,40,strict,medium,40000,135000,True,True
+SP015,Intact Insurance,Insurance,800000,150000,"Premium,Clutch","High Visibility,Brand Safe,National TV","Fighting,Controversial,High Volatility",low,80,60,strict,low,35000,115000,True,True
+SP016,BMW Canada,Automotive,1500000,275000,"Clutch,Iconic,Historic","National TV,Playoff,Star Player,High Visibility",None,low,80,70,strict,high,70000,205000,True,True
+SP017,Uber Eats,QSR,700000,125000,"Elevated,Premium","Broad Reach,Social Velocity,Saturday Night",Controversial,medium,50,40,standard,medium,30000,95000,False,True
+SP018,Sunlife,Healthcare,750000,140000,"Premium,Clutch","High Visibility,Brand Safe,Family Friendly","Fighting,Controversial,High Volatility",low,75,55,strict,low,25000,115000,True,True
+SP019,Microsoft,Technology,1100000,200000,"Premium,Clutch,Iconic","Replay,National TV,Milestone,Record Chase",None,medium,65,65,standard,high,40000,160000,True,True
+SP020,Pepsi,Beverage,1300000,250000,"Premium,Clutch,Iconic","Celebration,Star Player,Saturday Night,Rivalry",None,medium,55,45,standard,high,75000,175000,True,False

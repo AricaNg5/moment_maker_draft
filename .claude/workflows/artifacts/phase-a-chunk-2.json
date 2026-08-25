@@ -1,0 +1,292 @@
+{
+  "findings": [
+    {
+      "idx": 36,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5314,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "_preseason_team_options (5314-5319) is a verbatim duplicate of _extract_teams (5574-5581) \u2014 same column list, same filtering, same sort."
+    },
+    {
+      "idx": 37,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5427,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "The tier filter copies suggested_pricing_tier into a scratch column tier_share, filters on it, then drops it \u2014 the intermediate column is pure overhead."
+    },
+    {
+      "idx": 38,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5653,
+      "category": "dead-code",
+      "severity": "low",
+      "claim": "`if diff is None: diff = pd.Series(0, index=df.index)` on line 5653 is unreachable \u2014 diff was just assigned from pd.to_numeric(...).abs() which always returns a Series."
+    },
+    {
+      "idx": 39,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5503,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Scenario comparison divides every row's recommended_price by its strategy_multiplier to strip it, then re-multiplies for each scenario \u2014 but strategy_multiplier is a single scalar across the whole forecast."
+    },
+    {
+      "idx": 40,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5199,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "The try/except in _flag wraps only `isinstance`/None/NaN checks \u2014 none of which can raise \u2014 so the except branch is unreachable."
+    },
+    {
+      "idx": 41,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5566,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Weekday inference is gated by `sched['game_date'].astype(str).str.len().max() >= 8`, an oblique proxy for 'looks like a date'; pd.to_datetime(errors='coerce') already handles junk."
+    },
+    {
+      "idx": 42,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5330,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Team-mask is built by initializing `mask = False` then OR-ing per-column Series \u2014 relies on scalar/Series OR promotion and is longer than a vectorized alternative."
+    },
+    {
+      "idx": 43,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6798,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "Auto-fetch fires _fetch_nhl_schedule on every rerun of the text inputs \u2014 every keystroke in Team/Season triggers a network fetch attempt with no explicit Fetch button."
+    },
+    {
+      "idx": 44,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6725,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "SEASON_SEASON_DEFAULT is '20242025' while the sample and page title assume 2025-26; today's date is 2026-07-23 so the default fetches a two-year-stale season."
+    },
+    {
+      "idx": 45,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6739,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "The 'Schedule source' radio uses label_visibility='collapsed' with no surrounding heading, so screen-reader users and sighted users get no context about what the three options control."
+    },
+    {
+      "idx": 46,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6544,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "_season_package_price returns fits_budget='Yes' when budget is 0/None, but budget_gap is None \u2014 the 'fits' badge is misleading when no budget was set."
+    },
+    {
+      "idx": 47,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6084,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "_rate and _avg inside _season_historical_baseline are byte-identical closures (both take grouped per-game sums then .mean()); one of the two is dead duplication."
+    },
+    {
+      "idx": 48,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6062,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "inferable_home = home_team.str.contains('tor|maple leafs') is a regex substring match; any team whose name contains 'tor' (e.g. 'Storm', 'Predator') would be mis-flagged as Toronto home."
+    },
+    {
+      "idx": 49,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 6818,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "uploaded = st.session_state.get('season_schedule_csv') if source_choice == 'Upload CSV' else None is assigned but never referenced afterward in the function."
+    },
+    {
+      "idx": 50,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7197,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "`abs(hash(str(seed_str))) % len(pool_games)` is not deterministic across processes \u2014 Python str hash is randomized per interpreter (PYTHONHASHSEED), contradicting the docstring."
+    },
+    {
+      "idx": 51,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7469,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When `forecasted_revenue_low`/`_high` are missing, code silently fabricates a \u00b120% band around `fc_rev` and renders it as the model's confidence interval."
+    },
+    {
+      "idx": 52,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7292,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`_elapsed` clamps period to `min(3, ...)` and positions are scaled by `e/60`, so any OT window (period \u2265 4) is silently rendered at the end of P3."
+    },
+    {
+      "idx": 53,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7421,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "If none of `home_team`/`away_team`/`opponent` columns exist, `tor_mask.any()` is False and `fc` is left unfiltered, yet the header still labels the list 'Leafs games only'."
+    },
+    {
+      "idx": 54,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7491,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`tone = {'High':..., 'Medium':..., 'Low':...}[conf_label]` (and again at 7615) raises KeyError for any confidence label outside those three (empty string, NaN, 'Unknown')."
+    },
+    {
+      "idx": 55,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7220,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`_reprice_windows_for_context` clips every window's final_price to a floor of `base_price=10000` regardless of tier, so Standard/low-tier windows priced below 10k get bumped up to 10k."
+    },
+    {
+      "idx": 56,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7706,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`dl = str(filtered['home_or_away'].iloc[0]).lower() ...` reads home_or_away but assigns it to a variable named `dl` (demand-level) that is never used; `sponsor_demand` is derived independently from `risk`."
+    },
+    {
+      "idx": 57,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 7420,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Leafs filter hard-codes `== 'TOR'`; any dataset that uses alternate abbreviations (e.g. 'TML', 'Toronto', 'tor') falls through to an empty mask."
+    },
+    {
+      "idx": 58,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8439,
+      "category": "xss-injection",
+      "severity": "high",
+      "claim": "Fields from mock_video_proof.csv (detected_logo_text, segment_description, moment_type, source_type) are interpolated directly into HTML rendered with unsafe_allow_html=True."
+    },
+    {
+      "idx": 59,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8155,
+      "category": "xss-injection",
+      "severity": "high",
+      "claim": "premium_games strings built from home_team / opponent / away_team (user-uploaded schedule CSV) are interpolated into an HTML <ul> rendered with unsafe_allow_html."
+    },
+    {
+      "idx": 60,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8483,
+      "category": "xss-injection",
+      "severity": "med",
+      "claim": "Sponsor name looked up from mock_sponsors.csv is embedded directly into HTML grid rows via unsafe_allow_html without escaping."
+    },
+    {
+      "idx": 61,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8394,
+      "category": "data-model-integrity",
+      "severity": "med",
+      "claim": "_render_post_game_kpis dereferences alloc['delivery_status'], alloc['sponsor_fit_score'], alloc['make_good_required'] with no column-existence guard (only a None/length guard)."
+    },
+    {
+      "idx": 62,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8546,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Make-goods-triggered KPI shows int(round(shortfall)) \u2014 i.e. the count of missed windows \u2014 but the label implies count of make-good actions."
+    },
+    {
+      "idx": 63,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8375,
+      "category": "security-hygiene",
+      "severity": "low",
+      "claim": "@st.cache_data on _load_video_proof / _load_sponsor_allocations / _load_sponsors_directory keys only on function args; file mtime and path are ignored."
+    },
+    {
+      "idx": 64,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 8167,
+      "category": "xss-injection",
+      "severity": "low",
+      "claim": "pkg['sponsor_paragraph'] and pkg['internal_notes'] are injected into HTML; sponsor_paragraph interpolates preset['pitch'] and contexts, internal_notes interpolates numeric-format strings."
+    },
+    {
+      "idx": 65,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 718,
+      "category": "error-handling",
+      "severity": "high",
+      "claim": "Six consecutive bare `try: ... except Exception: pass` blocks silently swallow every failure in HMVI/pricing/feature/prediction steps, leaving downstream columns missing with no signal."
+    },
+    {
+      "idx": 66,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 566,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Docstring says FPR hard constraint is 15% but code enforces `fpr <= 0.18` in both the score curve (587) and hard_ok gate (589)."
+    },
+    {
+      "idx": 67,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 651,
+      "category": "dead-code",
+      "severity": "med",
+      "claim": "`calculate_hidden_upside_score` is a pure one-line alias returning `calculate_hidden_danger_score(row)` verbatim - two names for the same value invite drift."
+    },
+    {
+      "idx": 68,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 710,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`if 'hmvi_score' in out.columns and 'moment_market_score' not in out.columns` - `moment_market_score` was just dropped via `stale_present` on line 709, so the second clause is always true."
+    },
+    {
+      "idx": 69,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 584,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`score_top10 = min(1.0, max(0.0, (top10 - 1.0) / 1.0))` divides by 1.0 (no-op) and reimplements clamp; nearby lines reinvent the same clamp pattern."
+    },
+    {
+      "idx": 70,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 612,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`str(row.get('event_sequence_speed','low')).lower()` is computed twice on lines 612-613; same pattern repeats around brand_safety_risk elsewhere."
+    },
+    {
+      "idx": 71,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 774,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`tuple(sorted(df.columns))[:6] + tuple(sorted(df.columns))[-6:]` calls `sorted` twice on every fingerprint call."
+    }
+  ]
+}

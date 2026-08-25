@@ -1,0 +1,8 @@
+[118] MED ux_design | moment-market-hmvi/README.md:68 | Pricing tier HMVI ranges use integer-only boundaries (0-25, 26-45, 46-65...) leaving gaps for fractional scores like 25.4 or 45.7.
+[119] MED ux_design | moment-market-hmvi/DESIGN_SYSTEM.md:46 | Design system defines a 7th tier color --tier-upside 'Opportunistic Upside' that does not appear in README's pricing tier table.
+[120] LOW ux_design | moment-market-hmvi/README.md:11 | README highlights a 'sponsor credit bank simulator' feature that is not reflected anywhere in DESIGN_SYSTEM.md's four-tab IA (Overview/Explorer/Portfolio/Validation).
+[121] LOW ux_design | moment-market-hmvi/DESIGN_SYSTEM.md:13 | Typography specifies non-standard font-weights (450, 650) for Plus Jakarta Sans, which only renders correctly with a variable font build.
+[122] LOW ux_design | moment-market-hmvi/README.md:41 | Project Structure lists a top-level notebooks/ directory but README gives no hint of its contents or purpose beyond 'Jupyter exploration'.
+[123] LOW ux_design | moment-market-hmvi/requirements.txt:1 | Dependencies use only lower bounds (pandas>=2.0.0, numpy>=1.24.0, ...) with no upper caps or pinned versions.
+[124] LOW ux_design | moment-market-hmvi/README.md:27 | The 'Running Scoring Directly' snippet imports from `src.scoring` / `src.data_loader` but README never tells the user to run from repo root or set PYTHONPATH.
+[125] LOW ux_design | moment-market-hmvi/DESIGN_SYSTEM.md:83 | Empty-state copy is defined only as a single generic string; no guidance for distinct empties (no-uploads, no-permission, back-test not-yet-run).

@@ -1,0 +1,5 @@
+[136] HIGH correctness | src/backtest.py:143 | backtest_to_dataframe formats overall rates with :.1% even when they are None, raising TypeError.
+[137] MED correctness | src/pricing.py:66 | week bucket uses strftime('%Y-%W') which yields week 00 and splits a single ISO week across %Y buckets at year boundary.
+[138] MED correctness | src/scoring.py:10 | _game_leverage/_scarcity compare row['minutes_remaining'] <= 5 with no coercion; a string value raises TypeError inside apply.
+[139] MED correctness | src/data_loader.py:41 | validate_windows accesses minutes_remaining/strength_state/faceoff_zone unguarded; a CSV missing them raises KeyError.
+[140] LOW correctness | src/config.py:5 | TIER_THRESHOLDS uses integer ranges leaving gaps (25<score<26) that disagree with assign_tier's <26/<46 float logic.

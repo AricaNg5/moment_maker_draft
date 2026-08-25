@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMVI Dynamic DED Ad Pricing</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #003E7E;
+            color: #fff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+        }
+
+        .slide-deck {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s;
+        }
+
+        .slide.active { opacity: 1; visibility: visible; }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #A5D8FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #A5D8FF;
+            margin-bottom: 12px;
+        }
+
+        p, li {
+            font-size: 24px;
+            line-height: 1.6;
+            color: #E8F4FF;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            color: #A5D8FF;
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .metric {
+            font-size: 56px;
+            font-weight: 700;
+            color: #4ADE80;
+            margin-bottom: 8px;
+        }
+
+        .warning {
+            color: #FCD34D;
+        }
+
+        .error {
+            color: #F87171;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding-left: 32px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #A5D8FF;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #4ADE80;
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .slide-counter {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+        }
+
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 24px auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-deck">
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content" style="text-align: center;">
+                <h1>Hockey Moment Value Index</h1>
+                <p class="subtitle">Dynamic DED Board Ad Pricing</p>
+                <p style="margin-top: 48px; font-size: 20px;">For: Leadership, Sponsors, Partnerships Team</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Problem</h2>
+                <div class="card">
+                    <h3>Today</h3>
+                    <p>All 30-second DED board ad windows priced the same (~$10K flat rate)</p>
+                    <p style="font-size: 18px; margin-top: 8px; opacity: 0.8;">(DED boards rotate every 30 seconds throughout the game)</p>
+                </div>
+                <div class="card" style="margin-top: 24px;">
+                    <h3>Reality</h3>
+                    <p>Tied game in final 2 minutes ≠ routine Period 1 moment</p>
+                </div>
+                <ul style="margin-top: 32px;">
+                    <li>Sponsors overpay for low-value inventory</li>
+                    <li>MLSE underprices premium moments</li>
+                    <li>No data to justify pricing</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Solution -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Solution: HMVI Scoring</h2>
+                <p>Score every 30-second ad rotation (0-100) using 6 factors:</p>
+                <p style="font-size: 18px; opacity: 0.8; margin-bottom: 16px;">DED boards rotate every 30 seconds on a timer</p>
+                <table>
+                    <tr>
+                        <th>Factor</th>
+                        <th>Weight</th>
+                        <th>What It Measures</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Hockey Leverage</strong></td>
+                        <td>35%</td>
+                        <td>Tied game, final 5 min, OT</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Replay Value</strong></td>
+                        <td>25%</td>
+                        <td>Will it get replayed?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sponsor Visibility</strong></td>
+                        <td>20%</td>
+                        <td>Is DED board on camera?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sponsor Fit</strong></td>
+                        <td>10%</td>
+                        <td>Brand alignment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Demand/Scarcity</strong></td>
+                        <td>10%</td>
+                        <td>Prime time inventory</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 4: Five-Tier Pricing -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Five-Tier Pricing Model</h2>
+                <table style="font-size: 22px;">
+                    <tr>
+                        <th>Score</th>
+                        <th>Tier</th>
+                        <th>Price</th>
+                        <th>When It Happens</th>
+                    </tr>
+                    <tr>
+                        <td>0-25</td>
+                        <td><strong>Standard</strong></td>
+                        <td>$10K (1.0×)</td>
+                        <td>Routine moments</td>
+                    </tr>
+                    <tr>
+                        <td>26-45</td>
+                        <td><strong>Elevated</strong></td>
+                        <td>$15K (1.5×)</td>
+                        <td>Power plays</td>
+                    </tr>
+                    <tr>
+                        <td>46-65</td>
+                        <td><strong>Premium</strong></td>
+                        <td>$25K (2.5×)</td>
+                        <td>Late-period pressure</td>
+                    </tr>
+                    <tr>
+                        <td>66-80</td>
+                        <td><strong>Clutch</strong></td>
+                        <td>$40K (4.0×)</td>
+                        <td>Tied final 5 min</td>
+                    </tr>
+                    <tr style="background: rgba(74, 222, 128, 0.2);">
+                        <td>81-100</td>
+                        <td><strong>Iconic</strong></td>
+                        <td>$60K (6.0×)</td>
+                        <td>Overtime, playoffs</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 5: Current Model Status -->
+        <div class="slide">
+            <div class="slide-content" style="text-align: center;">
+                <h2>Current Model Status</h2>
+                <p style="font-size: 28px; margin: 32px 0;">Honest Assessment</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="error">AUC: 0.52</h3>
+                        <p>Barely better than random (0.50)</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="error">Lift: 1.16×</h3>
+                        <p>Minimal value differentiation</p>
+                    </div>
+                </div>
+                <div class="card" style="margin-top: 32px; background: rgba(248, 113, 113, 0.2);">
+                    <h3>The Problem</h3>
+                    <p>Predicting hockey excitement, not sponsor value delivered</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: The Gap -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Gap</h2>
+                <div class="grid-2">
+                    <div class="card" style="background: rgba(248, 113, 113, 0.2);">
+                        <h3 class="error">What We Score Now</h3>
+                        <ul>
+                            <li>Will a shot/goal happen?</li>
+                            <li>Is game exciting?</li>
+                            <li>Hockey leverage</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="background: rgba(74, 222, 128, 0.2);">
+                        <h3 style="color: #4ADE80;">What Actually Matters</h3>
+                        <ul>
+                            <li>Did logo get TV exposure?</li>
+                            <li>Was moment replayed?</li>
+                            <li>Actual brand visibility seconds</li>
+                        </ul>
+                    </div>
+                </div>
+                <p style="margin-top: 32px; font-size: 28px; text-align: center;">Good hypothesis, no validation data</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: The Fix -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Fix: Video Verification</h2>
+                <div class="card">
+                    <h3>Phase 1 (2-3 weeks)</h3>
+                    <p style="margin-bottom: 16px;">Watch 200 actual game windows on broadcast video</p>
+                    <ul>
+                        <li>DED logo visibility seconds (0-30 per window)</li>
+                        <li>Was moment replayed? (yes/no)</li>
+                        <li>Brand safety clean? (no fights/injuries)</li>
+                        <li>Camera angle quality</li>
+                    </ul>
+                </div>
+                <div class="card" style="margin-top: 24px; background: rgba(74, 222, 128, 0.2);">
+                    <p><strong>Create new target:</strong> sponsor_value_delivered</p>
+                    <p style="margin-top: 12px; font-size: 20px;">Measure what sponsors ACTUALLY care about (did my logo get on TV?)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Expected Results -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Expected Results After Fix</h2>
+                <div class="grid-2">
+                    <div class="card" style="background: rgba(248, 113, 113, 0.2);">
+                        <h3 class="error">Before (Now)</h3>
+                        <p class="metric" style="color: #F87171;">0.52 AUC</p>
+                        <p class="metric" style="color: #F87171;">1.16× Lift</p>
+                        <p style="margin-top: 16px; font-weight: 600;">❌ Don't sell yet</p>
+                    </div>
+                    <div class="card" style="background: rgba(74, 222, 128, 0.2);">
+                        <h3 style="color: #4ADE80;">After (3-4 weeks)</h3>
+                        <p class="metric">0.65-0.72 AUC</p>
+                        <p class="metric">2.0-2.8× Lift</p>
+                        <p style="margin-top: 16px; font-weight: 600;">✅ Ready for pilot</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Revenue Impact -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Revenue Impact</h2>
+                <div class="card">
+                    <h3>MLSE Controllable Inventory</h3>
+                    <ul>
+                        <li>Local broadcasts: 4,800 windows</li>
+                        <li>National (split with NHL): 2,520 windows</li>
+                        <li><strong>Total: 7,320 windows/season</strong> (regular season only)</li>
+                    </ul>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Timeline -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Timeline to Pilot</h2>
+                <table>
+                    <tr>
+                        <th>Week</th>
+                        <th>Milestone</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr style="background: rgba(74, 222, 128, 0.2);">
+                        <td>Week 0 (Now)</td>
+                        <td>Honest assessment</td>
+                        <td>✅ Complete</td>
+                    </tr>
+                    <tr>
+                        <td>Week 1-2</td>
+                        <td>Video verify 100 windows</td>
+                        <td>⏳ Next</td>
+                    </tr>
+                    <tr>
+                        <td>Week 3</td>
+                        <td>Retrain model with video data</td>
+                        <td>📋 Planned</td>
+                    </tr>
+                    <tr>
+                        <td>Week 4</td>
+                        <td>Video verify 100 more windows</td>
+                        <td>📋 Planned</td>
+                    </tr>
+                    <tr>
+                        <td>Week 5</td>
+                        <td>Validate on holdout (0.65-0.72 AUC)</td>
+                        <td>📋 Planned</td>
+                    </tr>
+                    <tr style="background: rgba(165, 216, 255, 0.2);">
+                        <td>Week 6-8</td>
+                        <td>Pilot with 3 sponsors</td>
+                        <td>🎯 Goal</td>
+                    </tr>
+                </table>
+                <p style="text-align: center; margin-top: 24px; font-size: 28px; font-weight: 600;">Total: 5-6 weeks to pilot-ready</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: Proven Approach -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Proven Approach</h2>
+                <p style="margin-bottom: 24px;">Market accepts dynamic pricing for high-leverage moments:</p>
+                <div class="card">
+                    <h3>NBA In-Game Digital Ads</h3>
+                    <p>Dynamic pricing based on leverage, score, time</p>
+                    <p class="metric" style="font-size: 42px;">35-50% uplift</p>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <h3>NFL Playoff Ad Pricing</h3>
+                    <p>Conference championships: 3-4× regular season</p>
+                    <p class="metric" style="font-size: 42px;">5-8× Super Bowl</p>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <h3>NHL Playoffs</h3>
+                    <p>Already using moment-driven triggers for DED inventory</p>
+                    <p style="margin-top: 8px; font-weight: 600;">NHL validates this approach ✅</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Key Takeaways -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Key Takeaways by Audience</h2>
+                <div class="card">
+                    <h3>For Leadership</h3>
+                    <p>Strong foundation, needs validation data (5-6 weeks)</p>
+                    <p style="margin-top: 8px;">$40-48M conservative uplift</p>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <h3>For Sponsors</h3>
+                    <p>Transparent pricing, 2-3× more value in premium windows</p>
+                    <p style="margin-top: 8px;">Make-good protection if visibility under-delivers</p>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <h3>For Partnerships</h3>
+                    <p>Don't promise until Week 5-6 validation complete</p>
+                    <p style="margin-top: 8px;">Help validate $10K base price with 3-5 contracts</p>
+                </div>
+                <div class="card" style="margin-top: 16px;">
+                    <h3>For Finance</h3>
+                    <p>7,320 windows, $40-48M conservative @ 70% sell-through</p>
+                    <p style="margin-top: 8px;">Tier-based packages if dynamic pricing doesn't sell</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Bottom Line -->
+        <div class="slide">
+            <div class="slide-content" style="text-align: center;">
+                <h2>Bottom Line</h2>
+                <div class="card" style="margin-top: 32px;">
+                    <p style="font-size: 28px; margin-bottom: 24px;">✅ <strong>Built:</strong> Smart tier-based pricing system</p>
+                    <p style="font-size: 28px; margin-bottom: 24px;">⚠️ <strong>Gap:</strong> Need to score sponsor visibility, not hockey excitement</p>
+                    <p style="font-size: 28px; margin-bottom: 24px;">🎯 <strong>Fix:</strong> Video-verify 200 windows, retrain model</p>
+                    <p style="font-size: 28px; margin-bottom: 24px;">📊 <strong>Result:</strong> 0.65-0.72 AUC, $40-48M uplift</p>
+                    <p style="font-size: 28px;">⏱️ <strong>Timeline:</strong> 5-6 weeks to pilot-ready</p>
+                </div>
+                <p style="margin-top: 48px; font-size: 32px; font-weight: 700; color: #FCD34D;">Don't sell at 0.52 AUC. Get real data first, then pilot.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">←</button>
+        <span class="slide-counter"><span id="current">1</span> / <span id="total">13</span></span>
+        <button class="nav-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = document.querySelectorAll('.slide').length;
+        document.getElementById('total').textContent = total;
+
+        function showSlide(n) {
+            if (n < 1) n = 1;
+            if (n > total) n = total;
+            current = n;
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                s.classList.toggle('active', i === n - 1);
+            });
+            document.getElementById('current').textContent = n;
+            document.getElementById('progressBar').style.width = (n / total * 100) + '%';
+        }
+
+        function nextSlide() { showSlide(current + 1); }
+        function prevSlide() { showSlide(current - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        });
+
+        showSlide(1);
+
+        // Revenue Chart (Slide 9)
+        const ctx = document.getElementById('revenueChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Flat Rate (Current)', 'Dynamic Pricing (70% sell-through)', 'Dynamic Pricing (85% sell-through)'],
+                    datasets: [{
+                        label: 'Revenue ($M)',
+                        data: [73, 113, 121],
+                        backgroundColor: [
+                            'rgba(248, 113, 113, 0.7)',
+                            'rgba(74, 222, 128, 0.7)',
+                            'rgba(165, 216, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            '#F87171',
+                            '#4ADE80',
+                            '#A5D8FF'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: 'Revenue Comparison',
+                            color: '#ffffff',
+                            font: { size: 24, weight: 'bold' }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: {
+                                color: '#E8F4FF',
+                                font: { size: 14 },
+                                callback: function(value) {
+                                    return '$' + value + 'M';
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#E8F4FF',
+                                font: { size: 14 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

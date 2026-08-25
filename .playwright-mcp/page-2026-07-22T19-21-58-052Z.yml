@@ -1,0 +1,207 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e11]:
+    - generic [ref=f1e15]:
+      - generic [ref=f1e17]: Moment Market
+      - generic [ref=f1e18]: Pilot
+    - generic [ref=f1e19]: View mode
+    - radiogroup "View mode" [ref=f1e25] [cursor=pointer]:
+      - generic [ref=f1e26]:
+        - radio "Sales mode" [checked]
+        - paragraph [ref=f1e31]: Sales mode
+      - generic [ref=f1e32]:
+        - radio "Internal mode"
+        - paragraph [ref=f1e37]: Internal mode
+    - generic [ref=f1e38]: Global · applies to every tab
+    - generic [ref=f1e44]:
+      - spinbutton "Base slot price ($)" [ref=f1e47]: "10000"
+      - generic [ref=f1e48]:
+        - button [ref=f1e49] [cursor=pointer]
+        - button [ref=f1e52] [cursor=pointer]
+    - generic [ref=f1e55]: Model Proof — data source
+    - generic [ref=f1e59]: Only affects the Model Proof tab.
+    - generic [ref=f1e66]:
+      - generic [ref=f1e67]:
+        - generic [ref=f1e68]: Sample Data
+        - combobox "Selected Sample Data. Source" [ref=f1e70]
+      - img "open" [ref=f1e72] [cursor=pointer]
+    - generic [ref=f1e74]: Filters — Model Proof only
+    - generic [ref=f1e82]:
+      - generic [ref=f1e83]:
+        - combobox "Tiers" [ref=f1e85]
+        - generic [ref=f1e86]: All tiers
+      - img "open" [ref=f1e88] [cursor=pointer]
+    - generic [ref=f1e94]:
+      - generic [ref=f1e95]:
+        - combobox "Periods" [ref=f1e97]
+        - generic [ref=f1e98]: All periods
+      - img "open" [ref=f1e100] [cursor=pointer]
+    - group [ref=f1e104]:
+      - generic "keyboard_arrow_right Advanced filters" [ref=f1e105] [cursor=pointer]:
+        - generic [ref=f1e106]:
+          - generic [ref=f1e107]: keyboard_arrow_right
+          - paragraph [ref=f1e111]: Advanced filters
+    - button [ref=f1e114] [cursor=pointer]:
+      - paragraph [ref=f1e116]: Reset filters
+  - generic [ref=f1e3]:
+    - banner [ref=f1e119]:
+      - button "Deploy" [ref=f1e124] [cursor=pointer]
+    - generic [ref=f1e127]:
+      - generic [ref=f1e130]:
+        - generic [ref=f1e131]:
+          - generic [ref=f1e132]:
+            - generic [ref=f1e134]: Moment Market
+            - generic [ref=f1e135]: MLSE Pilot
+          - generic [ref=f1e136]:
+            - generic [ref=f1e137]: Season 2025-26
+            - generic [ref=f1e139]: Source Sample Data
+            - generic [ref=f1e141]: Base board-ad price $10,000
+        - generic [ref=f1e142]: Moment Market helps MLSE forecast, package, price, and prove premium board-ad exposure.
+      - radiogroup "Section" [ref=f1e3017] [cursor=pointer]:
+        - generic [ref=f1e3018]:
+          - radio "Season Planner"
+          - paragraph [ref=f1e3023]: Season Planner
+        - generic [ref=f1e3024]:
+          - radio "Sponsor Package Builder"
+          - paragraph [ref=f1e3029]: Sponsor Package Builder
+        - generic [ref=f1e3030]:
+          - radio "Deal Builder" [checked]
+          - paragraph [ref=f1e3035]: Deal Builder
+        - generic [ref=f1e3036]:
+          - radio "Validation"
+          - paragraph [ref=f1e3041]: Validation
+        - generic [ref=f1e3042]:
+          - radio "Post-Game Proof"
+          - paragraph [ref=f1e3047]: Post-Game Proof
+      - generic [ref=f1e176]: Configure price, credits, rollover, and make-good rules.
+      - generic [ref=f1e2695]:
+        - generic [ref=f1e2696]: Deal Builder
+        - generic [ref=f1e2697]: How much should the package cost, and what protections are included?
+        - generic [ref=f1e2698]: Forecast · TOR 20242025 · NHL API
+        - generic [ref=f1e2699]: Rows · 95
+        - generic [ref=f1e2700]: Data ready
+      - generic [ref=f1e3048]: Deal Parameters
+      - generic [ref=f1e3053]:
+        - generic [ref=f1e3055]:
+          - generic [ref=f1e3056]: Sponsor
+          - generic [ref=f1e3063]:
+            - generic [ref=f1e3064]:
+              - generic [ref=f1e3065]: Rogers
+              - combobox "Selected Rogers. Sponsor" [ref=f1e3067]
+            - img "open" [ref=f1e3069] [cursor=pointer]
+        - generic [ref=f1e3072]:
+          - generic [ref=f1e3073]: Budget ($)
+          - generic [ref=f1e3079]:
+            - spinbutton "Budget" [ref=f1e3082]: "250000"
+            - generic [ref=f1e3083]:
+              - button [ref=f1e3084] [cursor=pointer]
+              - button [ref=f1e3087] [cursor=pointer]
+        - generic [ref=f1e3091]:
+          - generic [ref=f1e3092]: Target Windows
+          - generic [ref=f1e3098]:
+            - spinbutton "Target windows" [ref=f1e3101]: "30"
+            - generic [ref=f1e3102]:
+              - button [ref=f1e3103] [cursor=pointer]
+              - button [ref=f1e3106] [cursor=pointer]
+      - generic [ref=f1e3110]:
+        - generic [ref=f1e3112]:
+          - generic [ref=f1e3113]: Risk Profile
+          - generic [ref=f1e3120]:
+            - generic [ref=f1e3121]:
+              - generic [ref=f1e3122]: Balanced
+              - combobox "Selected Balanced. Risk profile" [ref=f1e3124]
+            - img "open" [ref=f1e3126] [cursor=pointer]
+        - generic [ref=f1e3129]:
+          - generic [ref=f1e3130]: Min Sponsor Fit
+          - generic [ref=f1e3137]:
+            - slider "Min fit" [ref=f1e3140]:
+              - generic: "60"
+            - generic:
+              - generic: "0"
+              - generic: "100"
+        - generic [ref=f1e3142]:
+          - generic [ref=f1e3143]: Min Price Confidence
+          - generic [ref=f1e3150]:
+            - slider "Min confidence" [ref=f1e3153]:
+              - generic: "55"
+            - generic:
+              - generic: "0"
+              - generic: "100"
+      - generic [ref=f1e3158]:
+        - generic [ref=f1e3164]:
+          - generic [ref=f1e3165]: Recommended Package Price
+          - generic [ref=f1e3166]: $0
+          - generic [ref=f1e3167]: 0% of budget
+        - generic [ref=f1e3173]:
+          - generic [ref=f1e3174]: Selected Windows
+          - generic [ref=f1e3175]: "0"
+          - generic [ref=f1e3176]: target 30
+        - generic [ref=f1e3182]:
+          - generic [ref=f1e3183]: Expected Sponsor Value
+          - generic [ref=f1e3184]: $0
+          - generic [ref=f1e3185]: sum of predicted value
+        - generic [ref=f1e3191]:
+          - generic [ref=f1e3192]: Predicted Delivery Confidence
+          - generic [ref=f1e3193]: "0"
+          - generic [ref=f1e3194]: 0–100 model signal
+        - generic [ref=f1e3200]:
+          - generic [ref=f1e3201]: Make-Good Risk
+          - generic [ref=f1e3202]: High
+          - generic [ref=f1e3204]: under-delivery
+        - generic [ref=f1e3210]:
+          - generic [ref=f1e3211]: Rollover Risk
+          - generic [ref=f1e3212]: High
+          - generic [ref=f1e3214]: unused budget
+      - generic [ref=f1e3216]:
+        - generic [ref=f1e3222]:
+          - generic [ref=f1e3223]: Predictive Pricing Summary
+          - generic [ref=f1e3224]:
+            - generic [ref=f1e3225]:
+              - generic [ref=f1e3226]: Package Price
+              - generic [ref=f1e3227]: $0
+            - generic [ref=f1e3228]:
+              - generic [ref=f1e3229]: Avg Suggested Price
+              - generic [ref=f1e3230]: $0
+            - generic [ref=f1e3231]:
+              - generic [ref=f1e3232]: Delivery Confidence
+              - generic [ref=f1e3233]: "0"
+            - generic [ref=f1e3234]:
+              - generic [ref=f1e3235]: Fill Rate
+              - generic [ref=f1e3236]: 0%
+        - generic [ref=f1e3242]:
+          - generic [ref=f1e3243]: Package Mix
+          - generic [ref=f1e3246]:
+            - generic [ref=f1e3247]: Reserve
+            - generic [ref=f1e3250]: 0 · 0%
+          - generic [ref=f1e3251]:
+            - generic [ref=f1e3252]: Premium
+            - generic [ref=f1e3255]: 0 · 0%
+          - generic [ref=f1e3256]:
+            - generic [ref=f1e3257]: Opportunistic
+            - generic [ref=f1e3260]: 0 · 0%
+          - generic [ref=f1e3261]:
+            - generic [ref=f1e3262]: Other
+            - generic [ref=f1e3265]: 1 · 100%
+      - generic [ref=f1e3270]:
+        - generic [ref=f1e3275] [cursor=pointer]:
+          - checkbox "Rollover protection" [checked]
+          - paragraph [ref=f1e3281]: Rollover protection
+        - generic [ref=f1e3286] [cursor=pointer]:
+          - checkbox "Make-good protection" [checked]
+          - paragraph [ref=f1e3292]: Make-good protection
+        - generic [ref=f1e3298]:
+          - generic [ref=f1e3299]: Make-Good & Rollover Risk
+          - generic [ref=f1e3300]:
+            - generic [ref=f1e3301]:
+              - generic [ref=f1e3302]: Make-Good Risk
+              - generic [ref=f1e3303]: Enough eligible windows to fulfill commitments.
+            - generic [ref=f1e3304]: Low
+          - generic [ref=f1e3306]:
+            - generic [ref=f1e3307]:
+              - generic [ref=f1e3308]: Rollover Risk
+              - generic [ref=f1e3309]: Spend on pace with the credit bank.
+            - generic [ref=f1e3310]: Low
+      - generic [ref=f1e3318]:
+        - generic [ref=f1e3319]: Selected Windows
+        - generic [ref=f1e3320]: No windows match these constraints. Loosen fit/confidence or increase budget.
+      - button [ref=f1e3333] [cursor=pointer]:
+        - paragraph [ref=f1e3335]: Review Validation →

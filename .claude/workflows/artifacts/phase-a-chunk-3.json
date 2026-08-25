@@ -1,0 +1,292 @@
+{
+  "findings": [
+    {
+      "idx": 72,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 524,
+      "category": "code-structure",
+      "severity": "low",
+      "claim": "Top-level `from src.config import ...` sits mid-file after several function defs (line 524), while other imports inside `process_moment_market_dataset` are done lazily inside the function."
+    },
+    {
+      "idx": 73,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1077,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "Reconcile uses observed = visible_seconds*(1+0.5*replay), but derive_sponsor_value_target's ground-truth uses (1+1.0*replay). The two definitions of 'observed value' disagree."
+    },
+    {
+      "idx": 74,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 979,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "Bootstrap intervals predict on the full X including rows that were in each bag's bootstrap sample (~63% overlap per bag), so 10/90 quantiles are in-sample and far too narrow."
+    },
+    {
+      "idx": 75,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 837,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When video_proof is provided but only covers a subset of moment_ids, label has NaN for unmatched rows; branch is skipped because isna().all() is False, so NaN labels flow into sponsor_value_next_30_sec."
+    },
+    {
+      "idx": 76,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 906,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Fallback `groups = df.get('game_id', _pd.Series(range(len(df))))` returns a default-indexed Series when df.index isn't 0..N-1; GroupKFold receives misaligned groups."
+    },
+    {
+      "idx": 77,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 800,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Comment says 'Bounded LRU-ish' but eviction is pure FIFO \u2014 cache hits don't reorder entries, so hot items get evicted before cold ones."
+    },
+    {
+      "idx": 78,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 833,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "Wrapping `.isin([...]).astype(int)` in `_pd.to_numeric(..., errors='coerce').fillna(0)` is a no-op; the inner expression already yields int 0/1 with no NaNs."
+    },
+    {
+      "idx": 79,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 902,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "In holdout mode, `p[~mask] = _fit_predict(X[~mask], y[~mask], X[~mask])` returns in-sample predictions for train rows, contaminating any downstream calibration or plotting that assumes OOF-like predictions."
+    },
+    {
+      "idx": 80,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1505,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "late_flag uses bitwise OR between (period in 3/OT) and (mins<=5), but every other late definition in this file (lines 1407, 1476) uses AND \u2014 semantics diverge."
+    },
+    {
+      "idx": 81,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1500,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "momentum_index = pressure_index_full - prior_pressure, but prior_pressure silently defaults to 0 when neither prior_window_pressure nor pressure_index_prev exist \u2014 momentum_index degenerates to pressure_index_full."
+    },
+    {
+      "idx": 82,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1290,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "False-Positive Risk incremental is asymmetric: any nonzero final_price below base_price yields 0, but final_price==0 yields -base_price*0.15. Risk depends on data presence, not risk."
+    },
+    {
+      "idx": 83,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1501,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "hd_for / sh_att.replace(0, 1).where(sh_att > 0, 1) chains replace-then-where redundantly; both branches produce identical values because .replace already substitutes zeros with 1."
+    },
+    {
+      "idx": 84,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1311,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Empty-df branch assigns _pd.Series(dtype=...) with no index to df columns; for a non-empty df with 0 columns this misaligns, and dtype selection uses two != comparisons that could be a set membership."
+    },
+    {
+      "idx": 85,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1315,
+      "category": "efficiency",
+      "severity": "low",
+      "claim": "apply_revenue_bridge uses df.apply(..., axis=1) row-wise, invoking Python per row and per row calling multiple .get + regex/isinstance checks in _rb_is_sponsor_hold and _rb_row_score."
+    },
+    {
+      "idx": 86,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1844,
+      "category": "data_model_integrity",
+      "severity": "high",
+      "claim": "Isotonic calibrator is fit on in-sample train predictions (p_train from a model that already saw those labels), then applied to held-out test \u2014 produces overconfident/near-identity mapping."
+    },
+    {
+      "idx": 87,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1639,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "When the stacked blend wins (best_name=='stack'), the feat_importance branch falls through to the LogisticRegression else clause and reports LR coefficients as if they explained the stack."
+    },
+    {
+      "idx": 88,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1681,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "Fallback calibration bins p_raw and computes smoothed rates from y.values across the full dataset (no fold split), producing in-sample calibration that leaks labels into p_cal."
+    },
+    {
+      "idx": 89,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1602,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "The _splits() except branch drops group-awareness and returns KFold splits, so if the primary splitter raises, folds can mix rows from the same game_id (leakage across game boundaries)."
+    },
+    {
+      "idx": 90,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1840,
+      "category": "security_hygiene",
+      "severity": "low",
+      "claim": "holdout_mask is coerced via pd.Series(...).astype(bool) without checking dtype \u2014 arbitrary strings/objects become True, and NaN-bearing masks silently become all-True, changing which rows are 'held out'."
+    },
+    {
+      "idx": 91,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 1712,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "The safe-threshold rescue only fires when FPR exceeds 0.18, but the primary selector uses min_fpr_allowed=0.175 \u2014 a threshold with FPR in (0.175, 0.18] is accepted without correction."
+    },
+    {
+      "idx": 92,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2142,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "`k = int(actual[mask].sum())` truncates continuous 0-1 actuals to 0 when values are fractional-sum-below-1, and loop recomputes `band==b` per row (O(n^2))."
+    },
+    {
+      "idx": 93,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2257,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "`keep = keep | score.index.isin(top_extra)` ORs a pandas Series with a raw numpy array from Index.isin; result may not align by index and can corrupt the reserve mask."
+    },
+    {
+      "idx": 94,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2074,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Docstring says weights 0.40/0.25/0.20/0.15 but actual weights on line 2084 are {cal:0.70, hu:0.15, pr:0.10, sb:0.05}."
+    },
+    {
+      "idx": 95,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2136,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`if raw.dropna().max() and raw.dropna().max() > 1:` treats max()==0 as falsy (skips binarization) and returns NaN (truthy) when raw is all-NaN, so branch selection is unreliable."
+    },
+    {
+      "idx": 96,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2190,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`_period.isin(['3','OT'])` misses NHL feeds encoding OT/SO as period 4/5; after astype(str) they become '4'/'5' and are excluded from late-close detection."
+    },
+    {
+      "idx": 97,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2012,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`arctan2(|y|, dx.replace(0,1e-6))` forces angle~90\u00b0 when the shooter is on the goal line, so on-goal-line shots register as highest angle rather than lowest."
+    },
+    {
+      "idx": 98,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2216,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`_tag` uses an `if False else` ternary \u2014 the True branch is dead code, and the helper is a convoluted way to concatenate '; '-joined reasons."
+    },
+    {
+      "idx": 99,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2160,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Empty-df early return sets every stale col to `pd.Series(dtype=object)` including numeric cols like pricing_band and boolean gates."
+    },
+    {
+      "idx": 100,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2411,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "When prob column or prob_threshold is absent, prob_gate is set to all-True, so `score_gate | prob_gate` is always True and the score/visibility/replay gate is effectively bypassed."
+    },
+    {
+      "idx": 101,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2417,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "`d.get(\"sponsor_fit_score\", pd.Series([75]*len(d)))` returns a fallback Series with a default 0..N-1 RangeIndex, which will misalign against d.index (which may be non-contiguous) during `&`."
+    },
+    {
+      "idx": 102,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2645,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Attribution shares use `weight / sum(|weight|)` where weight is signed; components therefore do NOT sum to `suggested_price` as the docstring (lines 2587-2589) promises."
+    },
+    {
+      "idx": 103,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2467,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "`is_sellable_premium` is ~40 lines of five near-identical threshold checks that could be a small table-driven loop."
+    },
+    {
+      "idx": 104,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2337,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Opportunistic multiplier at line 2337 uses `(hidden_upside-70)/30`, but the gate accepts hidden_upside as low as 65, so the multiplier can drop below the intended 1.25 floor (e.g. ~1.125 at hu=65)."
+    },
+    {
+      "idx": 105,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/src/moment_market_model.py",
+      "line": 2670,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`explanation` prepends `tier + \" tier\"` even when tier_dollars is 0 or negative (tier == 'Standard' with floor_mult 1.0), producing misleading one-liners like 'Standard tier \u00b7 ...'."
+    },
+    {
+      "idx": 106,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 13,
+      "category": "security_hygiene",
+      "severity": "med",
+      "claim": "Anthropic() is initialized with api_key=os.environ.get('ANTHROPIC_API_KEY') which returns None silently if unset, deferring a confusing auth error."
+    },
+    {
+      "idx": 107,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/scripts/generate_html_with_claude.py",
+      "line": 84,
+      "category": "security_hygiene",
+      "severity": "high",
+      "claim": "save_html writes model-generated HTML to a file then opens it in the user's browser without any sanitization, executing arbitrary HTML/JS from Claude output locally."
+    }
+  ]
+}

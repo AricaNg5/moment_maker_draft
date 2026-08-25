@@ -1,0 +1,89 @@
+- generic:
+  - generic [ref=f1e2]:
+    - generic [ref=f1e11]:
+      - heading "Controls" [level=2] [ref=f1e15]
+      - generic [ref=f1e17]:
+        - paragraph [ref=f1e20]: Base Slot Price ($)
+        - generic [ref=f1e21]:
+          - spinbutton "Base Slot Price ($)" [ref=f1e24]: "10000"
+          - generic [ref=f1e25]:
+            - button [ref=f1e26] [cursor=pointer]:
+              - img [ref=f1e27]
+            - button [ref=f1e29] [cursor=pointer]:
+              - img [ref=f1e30]
+    - generic [ref=f1e3]:
+      - banner [ref=f1e34]:
+        - generic [ref=f1e37]:
+          - button "Deploy" [ref=f1e39] [cursor=pointer]:
+            - generic [ref=f1e41]: Deploy
+          - button [ref=f1e43] [cursor=pointer]:
+            - img [ref=f1e44]
+      - generic [ref=f1e47]:
+        - heading "🏒 Moment Market — HMVI" [level=1] [ref=f1e52]: 🏒 Moment Market — HMVI
+        - paragraph [ref=f1e57]:
+          - strong [ref=f1e58]: Dynamic pricing engine for hockey advertising inventory
+          - text: "| Prototype v1.0"
+        - generic [ref=f1e60]:
+          - generic [ref=f1e65]:
+            - paragraph [ref=f1e69]: Total Windows
+            - generic [ref=f1e71]: "35"
+          - generic [ref=f1e76]:
+            - paragraph [ref=f1e80]: Avg HMVI Score
+            - generic [ref=f1e82]: 57.4 / 100
+          - generic [ref=f1e87]:
+            - paragraph [ref=f1e91]: Avg Slot Price
+            - generic [ref=f1e93]: $91,842
+          - generic [ref=f1e98]:
+            - paragraph [ref=f1e102]: Peak HMVI
+            - generic [ref=f1e104]: "96.8"
+        - generic [ref=f1e106]:
+          - tablist [ref=f1e108]:
+            - tab "📊 Scoring & Tiers" [ref=f1e109] [cursor=pointer]:
+              - paragraph [ref=f1e111]: 📊 Scoring & Tiers
+            - tab "💰 Pricing Simulator" [ref=f1e112] [cursor=pointer]:
+              - paragraph [ref=f1e114]: 💰 Pricing Simulator
+            - tab "🧪 Back-test" [ref=f1e115] [cursor=pointer]:
+              - paragraph [ref=f1e117]: 🧪 Back-test
+            - tab "🏦 Credit Bank" [active] [selected] [ref=f1e118] [cursor=pointer]:
+              - paragraph [ref=f1e120]: 🏦 Credit Bank
+          - tabpanel "🏦 Credit Bank" [ref=f1e661]:
+            - generic [ref=f1e662]:
+              - paragraph [ref=f1e666]: Simulates sponsor credit allocation across HMVI tiers with rollover logic.
+              - generic [ref=f1e671]:
+                - button "Show/hide columns" [ref=f1e675] [cursor=pointer]:
+                  - img [ref=f1e676]
+                - button "Download as CSV" [ref=f1e681] [cursor=pointer]:
+                  - img [ref=f1e682]
+                - button "Search" [ref=f1e687] [cursor=pointer]:
+                  - img [ref=f1e688]
+                - button "Fullscreen" [ref=f1e693] [cursor=pointer]:
+                  - img [ref=f1e694]
+              - heading "Credit Usage Simulation" [level=3] [ref=f1e709]: Credit Usage Simulation
+              - generic [ref=f1e712]:
+                - paragraph [ref=f1e715]: Select triggered tier
+                - generic [ref=f1e717]:
+                  - generic [ref=f1e718]:
+                    - generic [ref=f1e719]: Iconic
+                    - combobox "Selected Iconic. Select triggered tier" [ref=f1e721]
+                  - img "open" [ref=f1e723] [cursor=pointer]
+              - paragraph [ref=f1e728]:
+                - strong [ref=f1e729]: "Average price for Iconic tier:"
+                - text: $333,281
+              - generic [ref=f1e734]:
+                - button "Show/hide columns" [ref=f1e738] [cursor=pointer]:
+                  - img [ref=f1e739]
+                - button "Download as CSV" [ref=f1e744] [cursor=pointer]:
+                  - img [ref=f1e745]
+                - button "Search" [ref=f1e750] [cursor=pointer]:
+                  - img [ref=f1e751]
+                - button "Fullscreen" [ref=f1e756] [cursor=pointer]:
+                  - img [ref=f1e757]
+              - heading "Credit Rollover" [level=3] [ref=f1e772]: Credit Rollover
+              - paragraph [ref=f1e777]:
+                - strong [ref=f1e778]: "Rule:"
+                - text: Unused Iconic/Historic credits roll into Clutch/Premium inventory.
+              - alert [ref=f1e781]:
+                - paragraph [ref=f1e786]: No rollover triggered — Iconic and Historic moments occurred in this dataset.
+        - separator [ref=f1e358]
+        - paragraph [ref=f1e362]: Moment Market / HMVI Prototype v1.0 — Sports advertising inventory optimization
+  - img [ref=f1e363]

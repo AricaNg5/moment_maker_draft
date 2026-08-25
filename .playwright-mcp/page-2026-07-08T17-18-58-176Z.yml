@@ -1,0 +1,503 @@
+- generic:
+  - generic [ref=f24e2]:
+    - generic [ref=f24e11]:
+      - heading "Control Center" [level=2] [ref=f24e15]
+      - paragraph [ref=f24e19]: Configure pricing strategy and inventory view.
+      - separator [ref=f24e23]
+      - generic [ref=f24e25]:
+        - paragraph [ref=f24e28]: Scenario Preset
+        - generic [ref=f24e30]:
+          - generic [ref=f24e31]:
+            - generic [ref=f24e32]: Custom
+            - combobox "Selected Custom. Scenario Preset" [ref=f24e34]
+          - img "open" [ref=f24e36] [cursor=pointer]
+      - paragraph [ref=f24e41]:
+        - strong [ref=f24e42]: Revenue Assumptions
+      - generic [ref=f24e44]:
+        - paragraph [ref=f24e47]: Base Slot Price ($)
+        - generic [ref=f24e48]:
+          - spinbutton "Base Slot Price ($)" [ref=f24e51]: "10000"
+          - generic [ref=f24e52]:
+            - button [ref=f24e53] [cursor=pointer]:
+              - img [ref=f24e54]
+            - button [ref=f24e56] [cursor=pointer]:
+              - img [ref=f24e57]
+      - generic [ref=f24e60]:
+        - paragraph [ref=f24e63]: Pricing Strategy
+        - radiogroup "Pricing Strategy" [ref=f24e64] [cursor=pointer]:
+          - generic [ref=f24e65]:
+            - radio "Flat" [checked]
+            - paragraph [ref=f24e70]: Flat
+          - generic [ref=f24e71]:
+            - radio "HMVI Tiered"
+            - paragraph [ref=f24e76]: HMVI Tiered
+          - generic [ref=f24e77]:
+            - radio "HMVI + Visibility"
+            - paragraph [ref=f24e82]: HMVI + Visibility
+          - generic [ref=f24e83]:
+            - radio "HMVI + Rollover"
+            - paragraph [ref=f24e88]: HMVI + Rollover
+      - generic [ref=f24e90]:
+        - paragraph [ref=f24e93]: Demand Scenario
+        - generic [ref=f24e95]:
+          - generic [ref=f24e96]:
+            - generic [ref=f24e97]: Base
+            - combobox "Selected Base. Demand Scenario" [ref=f24e99]
+          - img "open" [ref=f24e101] [cursor=pointer]
+      - generic [ref=f24e105]:
+        - paragraph [ref=f24e108]: Min Visibility Score
+        - generic [ref=f24e109]:
+          - slider "Min Visibility Score" [ref=f24e112]:
+            - generic: "0"
+          - generic:
+            - generic: "0"
+            - generic: "100"
+      - separator [ref=f24e116]
+      - paragraph [ref=f24e120]:
+        - strong [ref=f24e121]: Inventory Strategy
+      - generic [ref=f24e124] [cursor=pointer]:
+        - checkbox "Premium+ Only"
+        - paragraph [ref=f24e130]: Premium+ Only
+      - generic [ref=f24e133] [cursor=pointer]:
+        - checkbox "Clutch/Iconic/Historic Only"
+        - paragraph [ref=f24e139]: Clutch/Iconic/Historic Only
+      - generic [ref=f24e142] [cursor=pointer]:
+        - checkbox "Exclude Medium/High Brand Risk"
+        - paragraph [ref=f24e148]: Exclude Medium/High Brand Risk
+      - generic [ref=f24e151]:
+        - paragraph [ref=f24e154]: Min Replay Likelihood
+        - generic [ref=f24e155]:
+          - slider "Min Replay Likelihood" [ref=f24e158]:
+            - generic: "0"
+          - generic:
+            - generic: "0"
+            - generic: "100"
+      - separator [ref=f24e162]
+      - paragraph [ref=f24e166]:
+        - strong [ref=f24e167]: Hockey Context
+      - generic [ref=f24e169]:
+        - paragraph [ref=f24e172]: Games
+        - generic [ref=f24e175]:
+          - generic [ref=f24e176]:
+            - button "G001, close by backspace" [ref=f24e177]:
+              - generic "G001" [ref=f24e178]
+              - img [ref=f24e180] [cursor=pointer]
+            - button "G002, close by backspace" [ref=f24e182]:
+              - generic "G002" [ref=f24e183]
+              - img [ref=f24e185] [cursor=pointer]
+            - button "G003, close by backspace" [ref=f24e187]:
+              - generic "G003" [ref=f24e188]
+              - img [ref=f24e190] [cursor=pointer]
+            - button "G004, close by backspace" [ref=f24e192]:
+              - generic "G004" [ref=f24e193]
+              - img [ref=f24e195] [cursor=pointer]
+            - button "G005, close by backspace" [ref=f24e197]:
+              - generic "G005" [ref=f24e198]
+              - img [ref=f24e200] [cursor=pointer]
+            - button "G006, close by backspace" [ref=f24e202]:
+              - generic "G006" [ref=f24e203]
+              - img [ref=f24e205] [cursor=pointer]
+            - button "G007, close by backspace" [ref=f24e207]:
+              - generic "G007" [ref=f24e208]
+              - img [ref=f24e210] [cursor=pointer]
+            - button "G008, close by backspace" [ref=f24e212]:
+              - generic "G008" [ref=f24e213]
+              - img [ref=f24e215] [cursor=pointer]
+            - button "G009, close by backspace" [ref=f24e217]:
+              - generic "G009" [ref=f24e218]
+              - img [ref=f24e220] [cursor=pointer]
+            - button "G010, close by backspace" [ref=f24e222]:
+              - generic "G010" [ref=f24e223]
+              - img [ref=f24e225] [cursor=pointer]
+            - combobox "Selected G001, G002, G003, G004, G005, G006, G007, G008, G009, G010. Games" [ref=f24e228]
+          - generic [ref=f24e229]:
+            - button "Clear all" [ref=f24e230] [cursor=pointer]
+            - img "open" [ref=f24e232] [cursor=pointer]
+      - generic [ref=f24e235]:
+        - paragraph [ref=f24e238]: Periods
+        - generic [ref=f24e241]:
+          - generic [ref=f24e242]:
+            - button "1, close by backspace" [ref=f24e243]:
+              - generic "1" [ref=f24e244]
+              - img [ref=f24e246] [cursor=pointer]
+            - button "2, close by backspace" [ref=f24e248]:
+              - generic "2" [ref=f24e249]
+              - img [ref=f24e251] [cursor=pointer]
+            - button "3, close by backspace" [ref=f24e253]:
+              - generic "3" [ref=f24e254]
+              - img [ref=f24e256] [cursor=pointer]
+            - button "OT, close by backspace" [ref=f24e258]:
+              - generic "OT" [ref=f24e259]
+              - img [ref=f24e261] [cursor=pointer]
+            - combobox "Selected 1, 2, 3, OT. Periods" [ref=f24e264]
+          - generic [ref=f24e265]:
+            - button "Clear all" [ref=f24e266] [cursor=pointer]
+            - img "open" [ref=f24e268] [cursor=pointer]
+      - generic [ref=f24e271]:
+        - paragraph [ref=f24e274]: Strength
+        - generic [ref=f24e277]:
+          - generic [ref=f24e278]:
+            - button "even, close by backspace" [ref=f24e279]:
+              - generic "even" [ref=f24e280]
+              - img [ref=f24e282] [cursor=pointer]
+            - button "power_play, close by backspace" [ref=f24e284]:
+              - generic "power_play" [ref=f24e285]
+              - img [ref=f24e287] [cursor=pointer]
+            - button "penalty_kill, close by backspace" [ref=f24e289]:
+              - generic "penalty_kill" [ref=f24e290]
+              - img [ref=f24e292] [cursor=pointer]
+            - button "five_on_three, close by backspace" [ref=f24e294]:
+              - generic "five_on_three" [ref=f24e295]
+              - img [ref=f24e297] [cursor=pointer]
+            - combobox "Selected even, power_play, penalty_kill, five_on_three. Strength" [ref=f24e300]
+          - generic [ref=f24e301]:
+            - button "Clear all" [ref=f24e302] [cursor=pointer]
+            - img "open" [ref=f24e304] [cursor=pointer]
+      - generic [ref=f24e307]:
+        - paragraph [ref=f24e310]: Faceoff Zone
+        - generic [ref=f24e313]:
+          - generic [ref=f24e314]:
+            - button "offensive, close by backspace" [ref=f24e315]:
+              - generic "offensive" [ref=f24e316]
+              - img [ref=f24e318] [cursor=pointer]
+            - button "neutral, close by backspace" [ref=f24e320]:
+              - generic "neutral" [ref=f24e321]
+              - img [ref=f24e323] [cursor=pointer]
+            - button "defensive, close by backspace" [ref=f24e325]:
+              - generic "defensive" [ref=f24e326]
+              - img [ref=f24e328] [cursor=pointer]
+            - combobox "Selected offensive, neutral, defensive. Faceoff Zone" [ref=f24e331]
+          - generic [ref=f24e332]:
+            - button "Clear all" [ref=f24e333] [cursor=pointer]
+            - img "open" [ref=f24e335] [cursor=pointer]
+      - generic [ref=f24e338]:
+        - paragraph [ref=f24e341]: Score State
+        - generic [ref=f24e344]:
+          - generic [ref=f24e345]:
+            - button "tied, close by backspace" [ref=f24e346]:
+              - generic "tied" [ref=f24e347]
+              - img [ref=f24e349] [cursor=pointer]
+            - button "one_goal, close by backspace" [ref=f24e351]:
+              - generic "one_goal" [ref=f24e352]
+              - img [ref=f24e354] [cursor=pointer]
+            - button "two_goal, close by backspace" [ref=f24e356]:
+              - generic "two_goal" [ref=f24e357]
+              - img [ref=f24e359] [cursor=pointer]
+            - button "blowout, close by backspace" [ref=f24e361]:
+              - generic "blowout" [ref=f24e362]
+              - img [ref=f24e364] [cursor=pointer]
+            - combobox "Selected tied, one_goal, two_goal, blowout. Score State" [ref=f24e367]
+          - generic [ref=f24e368]:
+            - button "Clear all" [ref=f24e369] [cursor=pointer]
+            - img "open" [ref=f24e371] [cursor=pointer]
+      - separator [ref=f24e376]
+      - paragraph [ref=f24e380]:
+        - strong [ref=f24e381]: Sponsor Package
+      - generic [ref=f24e383]:
+        - paragraph [ref=f24e386]: Credit Bank ($)
+        - generic [ref=f24e387]:
+          - spinbutton "Credit Bank ($)" [ref=f24e390]: "200000"
+          - generic [ref=f24e391]:
+            - button [ref=f24e392] [cursor=pointer]:
+              - img [ref=f24e393]
+            - button [ref=f24e395] [cursor=pointer]:
+              - img [ref=f24e396]
+      - generic [ref=f24e399]:
+        - paragraph [ref=f24e402]: Target Tier
+        - generic [ref=f24e404]:
+          - generic [ref=f24e405]:
+            - generic [ref=f24e406]: Clutch
+            - combobox "Selected Clutch. Target Tier" [ref=f24e408]
+          - img "open" [ref=f24e410] [cursor=pointer]
+      - generic [ref=f24e414] [cursor=pointer]:
+        - checkbox "Rollover Protection" [checked]
+        - paragraph [ref=f24e420]: Rollover Protection
+      - generic [ref=f24e423] [cursor=pointer]:
+        - checkbox "Make-Good Protection" [checked]
+        - paragraph [ref=f24e429]: Make-Good Protection
+      - separator [ref=f24e433]
+      - paragraph [ref=f24e437]:
+        - strong [ref=f24e438]: Filtered Opportunity
+      - generic [ref=f24e441]:
+        - paragraph [ref=f24e445]: Windows
+        - generic [ref=f24e447]: "500"
+      - generic [ref=f24e450]:
+        - paragraph [ref=f24e454]: Premium+
+        - generic [ref=f24e456]: "213"
+      - generic [ref=f24e459]:
+        - paragraph [ref=f24e463]: HMVI Revenue
+        - generic [ref=f24e465]: $19,101,348
+      - generic [ref=f24e468]:
+        - paragraph [ref=f24e472]: Incremental
+        - generic [ref=f24e474]: $14,101,348
+      - paragraph [ref=f24e478]: "Avg HMVI: 45 | Avg Vis: 60"
+      - paragraph [ref=f24e482]: "Est. Credit Use: $200,000"
+      - paragraph [ref=f24e486]: "Proj. Rollover: $0"
+    - generic [ref=f24e3]:
+      - banner [ref=f24e489]:
+        - generic [ref=f24e492]:
+          - button "Deploy" [ref=f24e494] [cursor=pointer]:
+            - generic [ref=f24e496]: Deploy
+          - button [ref=f24e498] [cursor=pointer]:
+            - img [ref=f24e499]
+      - generic [ref=f24e502]:
+        - heading "Moment Market" [level=1] [ref=f24e507]: Moment Market
+        - paragraph [ref=f24e512]: Hockey Ad Pricing Intelligence | PROTOTYPE
+        - generic [ref=f24e514]:
+          - tablist [ref=f24e516]:
+            - tab "Revenue" [ref=f24e517] [cursor=pointer]:
+              - paragraph [ref=f24e519]: Revenue
+            - tab "Moments" [active] [selected] [ref=f24e520] [cursor=pointer]:
+              - paragraph [ref=f24e522]: Moments
+            - tab "Proof" [ref=f24e523] [cursor=pointer]:
+              - paragraph [ref=f24e525]: Proof
+            - tab "Sponsors" [ref=f24e526] [cursor=pointer]:
+              - paragraph [ref=f24e528]: Sponsors
+            - tab "Diagnostics" [ref=f24e529] [cursor=pointer]:
+              - paragraph [ref=f24e531]: Diagnostics
+          - tabpanel "Moments" [ref=f24e1012]:
+            - generic [ref=f24e1013]:
+              - generic [ref=f24e1017]:
+                - strong [ref=f24e1018]: "Insight:"
+                - text: Each row is a specific ad window the model priced. Select any moment below to see why the model scored it, what drove the price, and whether a valuable event followed.
+                - emphasis [ref=f24e1019]: "Next:"
+                - text: pick a top moment from the dropdown to inspect it.
+              - group [ref=f24e1022]:
+                - generic "keyboard_arrow_right How to read this page" [ref=f24e1023] [cursor=pointer]:
+                  - generic [ref=f24e1024]:
+                    - generic [ref=f24e1026]: keyboard_arrow_right
+                    - paragraph [ref=f24e1029]: How to read this page
+              - heading "Top Incremental Revenue Moments" [level=3] [ref=f24e1034]: Top Incremental Revenue Moments
+              - generic [ref=f24e1040]:
+                - button "Download as CSV" [ref=f24e1043] [cursor=pointer]:
+                  - img [ref=f24e1044]
+                - button "Search" [ref=f24e1049] [cursor=pointer]:
+                  - img [ref=f24e1050]
+                - button "Fullscreen" [ref=f24e1055] [cursor=pointer]:
+                  - img [ref=f24e1056]
+              - heading "Moment Detail" [level=3] [ref=f24e1071]: Moment Detail
+              - generic [ref=f24e1074]:
+                - paragraph [ref=f24e1077]: Select a moment to inspect
+                - generic [ref=f24e1079]:
+                  - generic [ref=f24e1080]:
+                    - generic [ref=f24e1081]: TOR vs FLA OT | OT 2:00 | HMVI 97
+                    - combobox "Selected TOR vs FLA OT | OT 2:00 | HMVI 97. Select a moment to inspect" [ref=f24e1083]
+                  - img "open" [ref=f24e1085] [cursor=pointer]
+              - generic [ref=f24e1088]:
+                - generic [ref=f24e1090]:
+                  - paragraph [ref=f24e1094]:
+                    - strong [ref=f24e1095]: Situation
+                  - paragraph [ref=f24e1099]: TOR vs FLA
+                  - paragraph [ref=f24e1103]: OT 2:00 | Tied
+                  - paragraph [ref=f24e1107]: Power Play | Offensive Zone
+                - generic [ref=f24e1109]:
+                  - paragraph [ref=f24e1113]:
+                    - strong [ref=f24e1114]: Pricing
+                  - generic [ref=f24e1117]:
+                    - paragraph [ref=f24e1121]: Flat
+                    - generic [ref=f24e1123]: $10,000
+                  - generic [ref=f24e1126]:
+                    - paragraph [ref=f24e1130]: HMVI Price
+                    - generic [ref=f24e1132]: $562,500
+                  - generic [ref=f24e1135]:
+                    - paragraph [ref=f24e1139]: Incremental
+                    - generic [ref=f24e1141]: $552,500
+                - generic [ref=f24e1143]:
+                  - paragraph [ref=f24e1147]:
+                    - strong [ref=f24e1148]: Prediction
+                  - generic [ref=f24e1151]:
+                    - paragraph [ref=f24e1155]: HMVI Score
+                    - generic [ref=f24e1157]: "96.6"
+                  - generic [ref=f24e1160]:
+                    - paragraph [ref=f24e1164]: Tier
+                    - generic [ref=f24e1166]: Historic
+                  - generic [ref=f24e1169]:
+                    - paragraph [ref=f24e1173]: Confidence
+                    - generic [ref=f24e1175]: 100%
+                - generic [ref=f24e1177]:
+                  - paragraph [ref=f24e1181]:
+                    - strong [ref=f24e1182]: Sponsor Delivery
+                  - generic [ref=f24e1185]:
+                    - paragraph [ref=f24e1189]: Visibility
+                    - generic [ref=f24e1191]: 95/100
+                  - generic [ref=f24e1194]:
+                    - paragraph [ref=f24e1198]: Replay
+                    - generic [ref=f24e1200]: "Yes"
+                  - generic [ref=f24e1203]:
+                    - paragraph [ref=f24e1207]: Est. Impressions
+                    - generic [ref=f24e1209]: 285,000
+              - heading "Score Contribution" [level=3] [ref=f24e1214]: Score Contribution
+              - generic [ref=f24e1221]:
+                - img:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: "0"
+                        - generic:
+                          - generic: "5"
+                        - generic:
+                          - generic: "10"
+                        - generic:
+                          - generic: "15"
+                        - generic:
+                          - generic: "20"
+                      - generic:
+                        - generic:
+                          - generic: Brand Safety Adj.
+                        - generic:
+                          - generic: Scarcity
+                        - generic:
+                          - generic: Visibility
+                        - generic:
+                          - generic: Replay and Audience
+                        - generic:
+                          - generic: Momentum and Volatility
+                        - generic:
+                          - generic: Ice Location
+                        - generic:
+                          - generic: Scoring Probability
+                        - generic:
+                          - generic: Star and Story Value
+                        - generic:
+                          - generic: Game Leverage
+                - img:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: "0"
+                        - generic:
+                          - generic: "5"
+                        - generic:
+                          - generic: "10"
+                        - generic:
+                          - generic: "15"
+                        - generic:
+                          - generic: "20"
+                      - generic:
+                        - generic:
+                          - generic: Points
+                    - generic:
+                      - generic: Points
+                    - generic:
+                      - generic: Factor
+                - toolbar [ref=f24e1235]:
+                  - button "Download plot as a PNG" [ref=f24e1237] [cursor=pointer]:
+                    - img [ref=f24e1238]
+                  - generic [ref=f24e1240]:
+                    - button "Zoom" [ref=f24e1241] [cursor=pointer]:
+                      - img [ref=f24e1242]
+                    - button "Pan" [ref=f24e1244] [cursor=pointer]:
+                      - img [ref=f24e1245]
+                  - generic [ref=f24e1247]:
+                    - button "Zoom in" [ref=f24e1248] [cursor=pointer]:
+                      - img [ref=f24e1249]
+                    - button "Zoom out" [ref=f24e1251] [cursor=pointer]:
+                      - img [ref=f24e1252]
+                    - button "Autoscale" [ref=f24e1254] [cursor=pointer]:
+                      - img [ref=f24e1255]
+                    - button "Reset axes" [ref=f24e1257] [cursor=pointer]:
+                      - img [ref=f24e1258]
+                  - button "Fullscreen" [ref=f24e1261] [cursor=pointer]:
+                    - img [ref=f24e1262]
+                - img
+              - heading "Price Bridge" [level=3] [ref=f24e1268]: Price Bridge
+              - generic [ref=f24e1275]:
+                - img:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic: $10,000
+                                - generic:
+                                  - generic: $100,000
+                                - generic:
+                                  - generic: $250,000
+                                - generic:
+                                  - generic: $375,000
+                                - generic:
+                                  - generic: $562,500
+                      - generic:
+                        - generic:
+                          - generic: Base Slot Price
+                        - generic:
+                          - generic: Tier Multiplier (10.0x)
+                        - generic:
+                          - generic: Context Premium (2.50x)
+                        - generic:
+                          - generic: Visibility Adj (1.50x)
+                        - generic:
+                          - generic: Demand Adj (1.5x)
+                      - generic:
+                        - generic:
+                          - generic: "0"
+                        - generic:
+                          - generic: 200k
+                        - generic:
+                          - generic: 400k
+                - img
+                - toolbar [ref=f24e1289]:
+                  - button "Download plot as a PNG" [ref=f24e1291] [cursor=pointer]:
+                    - img [ref=f24e1292]
+                  - generic [ref=f24e1294]:
+                    - button "Zoom" [ref=f24e1295] [cursor=pointer]:
+                      - img [ref=f24e1296]
+                    - button "Pan" [ref=f24e1298] [cursor=pointer]:
+                      - img [ref=f24e1299]
+                  - generic [ref=f24e1301]:
+                    - button "Zoom in" [ref=f24e1302] [cursor=pointer]:
+                      - img [ref=f24e1303]
+                    - button "Zoom out" [ref=f24e1305] [cursor=pointer]:
+                      - img [ref=f24e1306]
+                    - button "Autoscale" [ref=f24e1308] [cursor=pointer]:
+                      - img [ref=f24e1309]
+                    - button "Reset axes" [ref=f24e1311] [cursor=pointer]:
+                      - img [ref=f24e1312]
+                  - button "Fullscreen" [ref=f24e1315] [cursor=pointer]:
+                    - img [ref=f24e1316]
+                - img
+              - heading "Context Timeline" [level=3] [ref=f24e1322]: Context Timeline
+              - generic [ref=f24e1325]:
+                - generic [ref=f24e1331]:
+                  - generic [ref=f24e1332]: Faceoff Window
+                  - generic [ref=f24e1333]: OT 2:00
+                  - generic [ref=f24e1334]: Offensive zone, power play
+                - generic [ref=f24e1340]:
+                  - generic [ref=f24e1341]: Predicted Sponsor Value
+                  - generic [ref=f24e1342]: HMVI 97 | Historic
+                  - generic [ref=f24e1343]: $562,500 suggested price
+                - generic [ref=f24e1349]:
+                  - generic [ref=f24e1350]: Next 30s Outcome
+                  - generic [ref=f24e1351]: Goal
+              - paragraph [ref=f24e1355]: The model is not predicting a guaranteed goal. It is ranking windows where sponsor value is expected to be higher.
+              - heading "Why This Prediction Makes Sense" [level=3] [ref=f24e1360]: Why This Prediction Makes Sense
+              - list [ref=f24e1365]:
+                - listitem [ref=f24e1366]: Late close-game window increased leverage.
+              - list [ref=f24e1370]:
+                - listitem [ref=f24e1371]: Power play increased scoring probability.
+              - list [ref=f24e1375]:
+                - listitem [ref=f24e1376]: Offensive-zone faceoff improved immediate chance quality.
+              - list [ref=f24e1380]:
+                - listitem [ref=f24e1381]: Star player on ice increased replay potential.
+              - list [ref=f24e1385]:
+                - listitem [ref=f24e1386]: High visibility supported premium sponsor delivery.
+              - list [ref=f24e1390]:
+                - listitem [ref=f24e1391]: Low brand-safety risk kept the window eligible.
+              - heading "Prediction Check" [level=3] [ref=f24e1396]: Prediction Check
+              - alert [ref=f24e1400]:
+                - paragraph [ref=f24e1405]: "Good process, no outcome: High HMVI but no event this time."
+              - heading "Similar Moments" [level=3] [ref=f24e1410]: Similar Moments
+              - generic [ref=f24e1416]:
+                - button "Download as CSV" [ref=f24e1419] [cursor=pointer]:
+                  - img [ref=f24e1420]
+                - button "Search" [ref=f24e1425] [cursor=pointer]:
+                  - img [ref=f24e1426]
+                - button "Fullscreen" [ref=f24e1431] [cursor=pointer]:
+                  - img [ref=f24e1432]
+        - generic [ref=f24e1009]: Moment Market v1.0 — MLSE Digital Labs
+  - img [ref=f24e1010]

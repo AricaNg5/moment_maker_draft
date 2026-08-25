@@ -1,0 +1,6 @@
+game_id,game_date,opponent,period,minutes_remaining,score_state,faceoff_zone,strength_state,star_player_on_ice,playoff_game,overtime,goal_next_30_sec,high_value_event_next_30_sec,actual_visibility_score,notes
+TOR_BOS_2024_01_15,2024-01-15,BOS,3,2.5,tied,offensive,power_play,TRUE,FALSE,FALSE,1,1,85,Matthews goal on PP
+TOR_BOS_2024_01_15,2024-01-15,BOS,3,5.0,one_goal,neutral,even,FALSE,FALSE,FALSE,0,0,60,Routine faceoff
+TOR_MTL_2024_02_03,2024-02-03,MTL,3,1.2,tied,offensive,even,TRUE,FALSE,FALSE,0,1,75,Big hit but no goal
+TOR_MTL_2024_02_03,2024-02-03,MTL,OT,3.5,tied,offensive,even,TRUE,FALSE,TRUE,1,1,90,OT winner Marner
+TOR_FLA_2024_04_20,2024-04-20,FLA,3,0.5,one_goal,defensive,even,TRUE,TRUE,FALSE,0,1,70,Playoff pressure empty net

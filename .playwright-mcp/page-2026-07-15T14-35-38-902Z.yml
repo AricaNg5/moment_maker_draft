@@ -1,0 +1,203 @@
+- generic [ref=e2]:
+  - generic [ref=e11]:
+    - generic [ref=e15]:
+      - generic [ref=e17]: Moment Market
+      - generic [ref=e18]: Pilot
+    - generic [ref=e19]: Data Source
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: Upload CSV
+        - combobox "Selected Upload CSV. Source" [ref=e405]
+      - img "open" [ref=e32] [cursor=pointer]
+    - group [ref=e408]:
+      - generic "keyboard_arrow_down Upload / path options" [ref=e434] [cursor=pointer]:
+        - generic [ref=e410]:
+          - generic [ref=e435]: keyboard_arrow_down
+          - paragraph [ref=e415]: Upload / path options
+      - generic [ref=e441]:
+        - region "CSV file" [ref=e442] [cursor=pointer]:
+          - button "Choose File" [ref=e443]
+          - generic [ref=e445]:
+            - generic [ref=e446]: Drag and drop file here
+            - generic [ref=e447]: Limit 200MB per file • CSV
+          - button "Browse files" [ref=e449]
+        - list [ref=e451]:
+          - listitem [ref=e452]:
+            - generic [ref=e453]:
+              - generic [ref=e458]:
+                - generic "real_nhl_play_by_play_windows_VALIDATED.csv" [ref=e459]
+                - generic [ref=e460]: 0.8MB
+              - button "Remove real_nhl_play_by_play_windows_VALIDATED.csv" [ref=e462] [cursor=pointer]
+    - generic [ref=e416]: Pricing
+    - generic [ref=e40]:
+      - spinbutton "Base slot price ($)" [ref=e43]: "10000"
+      - generic [ref=e44]:
+        - button [ref=e45] [cursor=pointer]
+        - button [ref=e48] [cursor=pointer]
+    - generic [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]: Balanced
+        - combobox "Selected Balanced. Scenario" [ref=e58]
+      - img "open" [ref=e60] [cursor=pointer]
+    - generic [ref=e420]: Filters
+    - generic [ref=e70]:
+      - generic [ref=e71]:
+        - combobox "Tiers" [ref=e73]
+        - generic [ref=e74]: All tiers
+      - img "open" [ref=e76] [cursor=pointer]
+    - generic [ref=e82]:
+      - generic [ref=e83]:
+        - combobox "Periods" [ref=e85]
+        - generic [ref=e86]: All periods
+      - img "open" [ref=e88] [cursor=pointer]
+    - group [ref=e426]:
+      - generic "keyboard_arrow_right Advanced filters" [ref=e427] [cursor=pointer]:
+        - generic [ref=e428]:
+          - generic [ref=e429]: keyboard_arrow_right
+          - paragraph [ref=e433]: Advanced filters
+    - button [ref=e102] [cursor=pointer]:
+      - paragraph [ref=e104]: Reset filters
+  - generic [ref=e3]:
+    - banner [ref=e107]:
+      - generic [ref=e110]:
+        - button "Deploy" [ref=e112] [cursor=pointer]
+        - button [ref=e116] [cursor=pointer]
+    - generic [ref=e120]:
+      - generic [ref=e124]:
+        - generic [ref=e125]:
+          - generic [ref=e126]: Predictive Pricing Engine
+          - generic [ref=e128]: Moment Market
+          - generic [ref=e129]: Predicts the value of hockey ad windows before the moment happens, and prices inventory on expected sponsor value.
+        - generic [ref=e130]:
+          - generic [ref=e131]: Source · Uploaded CSV
+          - generic [ref=e132]: Rows · 7,342
+          - generic [ref=e133]: Scenario · Balanced
+          - generic [ref=e134]: Base · $10,000
+      - generic [ref=e136]:
+        - tablist [ref=e138]:
+          - tab [ref=e139] [cursor=pointer]:
+            - paragraph [ref=e141]: Overview
+          - tab [ref=e142] [cursor=pointer]:
+            - paragraph [ref=e144]: Moments
+          - tab [ref=e145] [cursor=pointer]:
+            - paragraph [ref=e147]: Sponsors
+          - tab [ref=e148] [cursor=pointer]:
+            - paragraph [ref=e150]: Deal Builder
+          - tab [ref=e151] [cursor=pointer]:
+            - paragraph [ref=e153]: Model
+          - tab [active] [selected] [ref=e154] [cursor=pointer]:
+            - paragraph [ref=e156]: Pre-Season Simulator
+        - tabpanel "Pre-Season Simulator" [ref=e560]:
+          - generic [ref=e561]:
+            - generic [ref=e564]:
+              - generic [ref=e565]: Pre-Season Pricing Simulator
+              - generic [ref=e566]: Uses historical windows from the currently loaded dataset to forecast pricing for an upcoming schedule. Outputs are pricing recommendations, not guaranteed revenue.
+            - generic [ref=e568]:
+              - generic [ref=e570]:
+                - generic [ref=e571]: 1. Inputs
+                - generic [ref=e577]:
+                  - paragraph [ref=e580]: Upcoming season schedule CSV
+                  - region "Upcoming season schedule CSV" [ref=e587] [cursor=pointer]:
+                    - button "Choose File" [ref=e588]
+                    - generic [ref=e594]:
+                      - generic [ref=e595]: Drag and drop file here
+                      - generic [ref=e596]: Limit 200MB per file • CSV
+                    - button "Browse files" [ref=e598]
+                - generic [ref=e600]:
+                  - paragraph [ref=e603]: Team
+                  - generic [ref=e605]:
+                    - generic [ref=e606]:
+                      - generic [ref=e607]: All teams
+                      - combobox "Selected All teams. Team" [ref=e609]
+                    - img "open" [ref=e611] [cursor=pointer]
+                - generic [ref=e614]:
+                  - paragraph [ref=e617]: Inventory type filter
+                  - generic [ref=e619]:
+                    - generic [ref=e620]:
+                      - generic [ref=e621]: All inventory
+                      - combobox "Selected All inventory. Inventory type filter" [ref=e623]
+                    - img "open" [ref=e625] [cursor=pointer]
+              - generic [ref=e628]:
+                - generic [ref=e629]: Pricing controls
+                - generic [ref=e634]:
+                  - paragraph [ref=e637]: Baseline inventory price ($)
+                  - generic [ref=e638]:
+                    - spinbutton "Baseline inventory price ($)" [ref=e641]: "10000"
+                    - generic [ref=e642]:
+                      - button [ref=e643] [cursor=pointer]
+                      - button [ref=e646] [cursor=pointer]
+                - generic [ref=e650]:
+                  - paragraph [ref=e653]: Pricing strategy
+                  - generic [ref=e655]:
+                    - generic [ref=e656]:
+                      - generic [ref=e657]: Base
+                      - combobox "Selected Base. Pricing strategy" [ref=e659]
+                    - img "open" [ref=e661] [cursor=pointer]
+                - generic [ref=e664]:
+                  - generic [ref=e669]:
+                    - paragraph [ref=e672]: Rivalry / marquee %
+                    - generic [ref=e673]:
+                      - slider "Rivalry / marquee %" [ref=e676]:
+                        - generic: "15"
+                      - generic:
+                        - generic: "0"
+                        - generic: "25"
+                  - generic [ref=e681]:
+                    - paragraph [ref=e684]: Weekend %
+                    - generic [ref=e685]:
+                      - slider "Weekend %" [ref=e688]:
+                        - generic: "8"
+                      - generic:
+                        - generic: "0"
+                        - generic: "15"
+                  - generic [ref=e693]:
+                    - paragraph [ref=e696]: Playoff race %
+                    - generic [ref=e697]:
+                      - slider "Playoff race %" [ref=e700]:
+                        - generic: "15"
+                      - generic:
+                        - generic: "0"
+                        - generic: "25"
+            - generic [ref=e707]:
+              - generic [ref=e708]: 2. Historical Inventory Baseline
+              - generic [ref=e709]: Per-game averages by Revenue Bridge bucket, computed from the currently loaded dataset.
+            - generic [ref=e713]:
+              - generic [ref=e714]: Averages per game (28 games · 7,342 rows)
+              - generic [ref=e715]:
+                - table [ref=e717]:
+                  - rowgroup [ref=e718]:
+                    - row [ref=e719]:
+                      - columnheader "Bucket" [ref=e720]
+                      - columnheader "Windows / game" [ref=e721]
+                  - rowgroup [ref=e722]:
+                    - row [ref=e723]:
+                      - cell "Sponsor Hold" [ref=e724]
+                      - cell "0.00" [ref=e726]
+                    - row [ref=e727]:
+                      - cell "Premium Trigger" [ref=e728]
+                      - cell "0.00" [ref=e730]
+                    - row [ref=e731]:
+                      - cell "False-Positive Risk" [ref=e732]
+                      - cell "0.00" [ref=e734]
+                    - row [ref=e735]:
+                      - cell "High-Value Missed" [ref=e736]
+                      - cell "60.82" [ref=e738]
+                    - row [ref=e739]:
+                      - cell "Standard Opportunity" [ref=e740]
+                      - cell "0.00" [ref=e742]
+                    - row [ref=e743]:
+                      - cell "Baseline Inventory" [ref=e744]
+                      - cell "201.39" [ref=e746]
+                    - row [ref=e747]:
+                      - cell "Rules Fallback" [ref=e748]
+                      - cell "0.00" [ref=e750]
+                - generic [ref=e751]:
+                  - generic [ref=e752]:
+                    - generic [ref=e753]: Average selected score
+                    - generic [ref=e754]: "0.325"
+                  - generic [ref=e755]:
+                    - generic [ref=e756]: Average modeled uplift / game
+                    - generic [ref=e757]: $167.4K
+            - generic [ref=e761]:
+              - generic [ref=e762]: Upload an upcoming season schedule to forecast
+              - generic [ref=e763]: Once you upload a schedule CSV, the simulator will project game-level pricing recommendations using the historical baseline shown above.

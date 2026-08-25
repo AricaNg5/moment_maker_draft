@@ -1,0 +1,292 @@
+{
+  "findings": [
+    {
+      "idx": 0,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 512,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "packages uses count // size instead of the min across slot capacities as buildable full packages, but ignores that slot sets overlap (Premium counted twice); logic understates or misleads."
+    },
+    {
+      "idx": 1,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 484,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Percentage rendered with 4 decimals as CSS width (e.g., '12.3456%') then a following segment may drop to 0 width if n<=0 but sum can round below 100 \u2014 bar can leave a visible gap."
+    },
+    {
+      "idx": 2,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 705,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Row label escapes '$' with backslash for Streamlit button text, but st.button label does not render markdown by default \u2014 '\\$' will appear literally in the button."
+    },
+    {
+      "idx": 3,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 431,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "tier_counts.sum() truthiness check treats a valid sum of 0 the same as empty, and tier_counts.max() on empty Series would raise if reached; hmvi std uses ddof default which returns NaN for single value."
+    },
+    {
+      "idx": 4,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 575,
+      "category": "simplification",
+      "severity": "low",
+      "claim": "pd.to_numeric([r.get('final_price', 0)], errors='coerce')[0] or 0 is convoluted; a NaN yields falsy 0.0 correctly but the pattern is fragile and duplicated at line 701."
+    },
+    {
+      "idx": 5,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 274,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "compact_money uses `float(v or 0)` which treats a legitimate 0.0 the same as None, but also fails silently for pandas NA/NaN (NaN is truthy \u2192 float(NaN)=NaN \u2192 passes checks and renders '$nan')."
+    },
+    {
+      "idx": 6,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 584,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Incremental value is always rendered with '+' prefix in green even when price is below base_price (inc can be negative)."
+    },
+    {
+      "idx": 7,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 999,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "The probability-picking loop over ('p_high_value_event_calibrated','p_event_ensemble','ensemble_probability','p_high_value_event') is re-implemented 4x (872,999,1233,1406) despite _prob_from_sel existing."
+    },
+    {
+      "idx": 8,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1584,
+      "category": "duplication",
+      "severity": "med",
+      "claim": "_score_reasons (1041-1107), _render_why_priced (1181-1221) and _render_why_scored (1584-1703) each rebuild the same OT/late-P3/strength/zone/star/milestone/broadcast/visibility/replay/risk cascade."
+    },
+    {
+      "idx": 9,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1241,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "When no model probability is present, code fabricates prob = clamp(0.06 + mms/100*0.55, 0.05, 0.85) and displays it as 'Predicted Event Probability' with only a subtle ' \u00b7 from score' suffix."
+    },
+    {
+      "idx": 10,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1131,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "commercial = min(100.0, commercial_raw * 200) silently assumes expected_sponsor_value is in [0, 0.5]; any value >0.5 clips to 100 with no signal."
+    },
+    {
+      "idx": 11,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 948,
+      "category": "duplication",
+      "severity": "low",
+      "claim": "The conf_val \u2192 High/Medium/Low label mapping is inlined four times (947, 1008, 1246, 1414) with subtly different thresholds and fallbacks."
+    },
+    {
+      "idx": 12,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 950,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "In _render_conf_breakdown, when confidence_score is missing (conf==0), margin defaults to 0.35 and the card shows a concrete price range like '\u00b17,150-9,700' with no 'not available' indicator."
+    },
+    {
+      "idx": 13,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1369,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "_render_price_attribution renders an empty 32-px flex bar when 'components' has no positive entries (only zero/negative contributions), producing a blank strip inside the 'Why this price?' card."
+    },
+    {
+      "idx": 14,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2560,
+      "category": "ux_design",
+      "severity": "high",
+      "claim": "Deal Builder renders two toggles ('Rollover protection', 'Make-good protection') that are captured to variables but never used or persisted anywhere."
+    },
+    {
+      "idx": 15,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2564,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "`_render_makegood_and_rollover` is placed inside a narrow 1/3-width column (cc3) alongside two unrelated toggles, causing severe layout thrash and cramped cards."
+    },
+    {
+      "idx": 16,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2420,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Contract term (games)' renders as a `st.number_input` with `disabled=True`, offering an editable-looking spinner that cannot be changed."
+    },
+    {
+      "idx": 17,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1830,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "The moment selector silently truncates to the top-30 highest-priced moments (`.head(30)`), with no hint to the user that lower-priced moments are excluded."
+    },
+    {
+      "idx": 18,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 1886,
+      "category": "data_model_integrity",
+      "severity": "med",
+      "claim": "'Delivered slots' KPI is computed as `int((fit >= 60).sum() // 4)` \u2014 an arbitrary fixed 25% haircut of eligible windows presented as a delivery number."
+    },
+    {
+      "idx": 19,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2011,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Full sponsor packages buildable' silently collapses to 0 if any one of the three slot categories is empty, since it uses `min(v // s)` across all classes."
+    },
+    {
+      "idx": 20,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2270,
+      "category": "ux_design",
+      "severity": "low",
+      "claim": "Deal summary KPI cards mix value-only and pill-only layouts (value is cleared and replaced by a badge with different vertical rhythm) inside the same 6-col strip."
+    },
+    {
+      "idx": 21,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 2225,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "Selection loop allows total spend to exceed budget by up to 2% (`spent + row['_price'] > budget * 1.02`), and downstream `spend_pct` can render >100% while Rollover Risk still reports 'Low'."
+    },
+    {
+      "idx": 22,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4149,
+      "category": "xss-csv-injection",
+      "severity": "high",
+      "claim": "CSV values for team/opponent/home_team/away_team/game_date/game_id are interpolated directly into markdown rendered with unsafe_allow_html=True, so an uploaded CSV can inject HTML/JS."
+    },
+    {
+      "idx": 23,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3903,
+      "category": "xss-html-injection",
+      "severity": "med",
+      "claim": "validate_dataframe() warnings are interpolated as raw HTML (`{w}`) inside an unsafe_allow_html markdown block without escaping."
+    },
+    {
+      "idx": 24,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3871,
+      "category": "xss-html-injection",
+      "severity": "med",
+      "claim": "meta.get('source') is passed through _mtext and dropped into HTML via rowline() without escaping; the source is typically an uploaded filename."
+    },
+    {
+      "idx": 25,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4288,
+      "category": "xss-csv-injection",
+      "severity": "med",
+      "claim": "_describe_event pulls shot_type / event_type / strength_state / zone_code straight from CSV rows; callers embed the returned string in HTML with unsafe_allow_html."
+    },
+    {
+      "idx": 26,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 3889,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Gate counts use `df[col].astype(bool)` \u2014 any non-empty string ('no', 'false', '0') becomes True, so string-encoded flag columns are systematically over-counted."
+    },
+    {
+      "idx": 27,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4132,
+      "category": "data-integrity",
+      "severity": "low",
+      "claim": "`g.loc[g['hmvi_score'].idxmax()]` will KeyError / raise if hmvi_score is all-NaN for a game (idxmax returns NaN and .loc[NaN] fails)."
+    },
+    {
+      "idx": 28,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4421,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "_render_historical_game_timeline builds `merged`/`placed`/`planned_html`/`actual_html`/`interp`/`legend` then returns _render_historical_game_summary(game_df) \u2014 the timeline HTML is discarded."
+    },
+    {
+      "idx": 29,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4992,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "In the auc_val < 0.60 warning branch, `{lift_val:.2f}` is formatted unconditionally, but lift_val may be None (see path at 4966 where lift_headline='\u2014')."
+    },
+    {
+      "idx": 30,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5004,
+      "category": "correctness",
+      "severity": "high",
+      "claim": "In the else branch (AUC>=0.60 or None), `{lift_val:.2f}\u00d7` is emitted directly; lift_val can still be None here, causing a TypeError at render."
+    },
+    {
+      "idx": 31,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4509,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "`per = max(1, min(3, int(row.get('period', 1))))` clamps period 4/OT rows to 3, placing overtime events inside the P3 range of the timeline."
+    },
+    {
+      "idx": 32,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 5117,
+      "category": "ux_design",
+      "severity": "med",
+      "claim": "'Reset filters' also pops `data_source_mode` from session state, resetting the Model Proof data source selection alongside the intended filters."
+    },
+    {
+      "idx": 33,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4841,
+      "category": "correctness",
+      "severity": "med",
+      "claim": "Base-price sensitivity assumes alt_hmvi = total_hmvi * mult, but suggested prices commonly have floors/caps/tier constraints making pricing non-linear in base_price."
+    },
+    {
+      "idx": 34,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4534,
+      "category": "correctness",
+      "severity": "low",
+      "claim": "`_thin` uses sorted({int(step*i) for i in range(target)}); duplicate indices collapse via the set so fewer than `target` items may be returned."
+    },
+    {
+      "idx": 35,
+      "file": "/Users/Arica.Ng@MLSE.com/moment_maker_draft/moment-market-hmvi/app/streamlit_app.py",
+      "line": 4398,
+      "category": "data_model_integrity",
+      "severity": "low",
+      "claim": "Planned/actual overlap is computed via set intersection of hmvi_score rounded to 4 decimals \u2014 using scores as identity collapses ties and false-matches rows."
+    }
+  ]
+}
